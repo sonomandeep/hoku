@@ -11,8 +11,11 @@
     "hono": "^4.7.11"
   },
   "devDependencies": {
+    "@hoku/eslint-config": "workspace:*",
+    "@hoku/typescript-config": "workspace:*",
     "@types/node": "^20.11.17",
     "tsx": "^4.7.1",
     "typescript": "^5.8.3"
   }
 }
+

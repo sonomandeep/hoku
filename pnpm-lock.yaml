@@ -27,6 +27,12 @@ importers:
         specifier: ^4.7.11
         version: 4.7.11
     devDependencies:
+      '@hoku/eslint-config':
+        specifier: workspace:*
+        version: link:../../packages/eslint-config
+      '@hoku/typescript-config':
+        specifier: workspace:*
+        version: link:../../packages/typescript-config
       '@types/node':
         specifier: ^20.11.17
         version: 20.17.57
