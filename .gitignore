@@ -13,8 +13,6 @@
 *.log.*
 *.sig
 
-pkg/
-src/
 
 ### Git ###
 # Created by git for backups. To disable backups in Git:
@@ -583,4 +581,3 @@ $RECYCLE.BIN/
 *.lnk
 
 # End of https://www.toptal.com/developers/gitignore/api/macos,linux,archlinuxpackages,windows,vim,node,react,reactnative,git,visualstudiocode,turbo,intellij
-
