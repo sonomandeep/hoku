@@ -5,6 +5,7 @@ import {
   Tray,
   nativeImage,
   ipcMain,
+  globalShortcut,
 } from "electron";
 import { join } from "path";
 import { electronApp, optimizer, is } from "@electron-toolkit/utils";
@@ -67,8 +68,15 @@ app.whenReady().then(() => {
     optimizer.watchWindowShortcuts(window);
   });
 
-  // IPC test
-  ipcMain.on("ping", () => console.log("pong"));
+  globalShortcut.register("CommandOrControl+Shift+V", () => {
+    toggleTrayWindow();
+  });
+
+  ipcMain.on("hide-tray", () => {
+    if (mainWindow && !mainWindow.isDestroyed()) {
+      mainWindow.hide();
+    }
+  });
 
   createWindow();
 
@@ -93,16 +101,20 @@ app.on("window-all-closed", () => {
   }
 });
 
+app.on("will-quit", () => {
+  globalShortcut.unregisterAll();
+});
+
 // In this file you can include the rest of your app's specific main process
 // code. You can also put them in separate files and require them here.
 
 function toggleTrayWindow(): void {
   if (mainWindow) {
-    mainWindow.close(); // forza distruzione
+    mainWindow.close();
     mainWindow = null;
   }
 
-  createWindow(); // crea nuova finestra nel desktop attivo
+  createWindow();
   positionAndShowTrayWindow();
 }
 
