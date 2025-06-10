@@ -1,24 +1,36 @@
-import { app, shell, BrowserWindow, ipcMain } from "electron";
+import {
+  app,
+  shell,
+  BrowserWindow,
+  Tray,
+  nativeImage,
+  ipcMain,
+} from "electron";
 import { join } from "path";
 import { electronApp, optimizer, is } from "@electron-toolkit/utils";
 import icon from "../../resources/icon.png?asset";
+import trayIcon from "../../resources/tray.png?asset";
+
+let tray: Tray | null = null;
+let mainWindow: BrowserWindow | null = null;
 
 function createWindow(): void {
   // Create the browser window.
-  const mainWindow = new BrowserWindow({
-    width: 900,
-    height: 670,
+  mainWindow = new BrowserWindow({
+    width: 360,
+    height: 456,
     show: false,
-    autoHideMenuBar: true,
+    frame: false,
+    resizable: false,
+    transparent: true,
+    skipTaskbar: true,
+    alwaysOnTop: true,
+    vibrancy: "fullscreen-ui",
     ...(process.platform === "linux" ? { icon } : {}),
     webPreferences: {
       preload: join(__dirname, "../preload/index.js"),
       sandbox: false,
     },
-  });
-
-  mainWindow.on("ready-to-show", () => {
-    mainWindow.show();
   });
 
   mainWindow.webContents.setWindowOpenHandler((details) => {
@@ -33,6 +45,10 @@ function createWindow(): void {
   } else {
     mainWindow.loadFile(join(__dirname, "../renderer/index.html"));
   }
+
+  mainWindow.on("blur", () => {
+    mainWindow?.hide();
+  });
 }
 
 // This method will be called when Electron has finished
@@ -41,6 +57,8 @@ function createWindow(): void {
 app.whenReady().then(() => {
   // Set app user model id for windows
   electronApp.setAppUserModelId("com.electron");
+
+  app.dock?.hide();
 
   // Default open or close DevTools by F12 in development
   // and ignore CommandOrControl + R in production.
@@ -53,6 +71,11 @@ app.whenReady().then(() => {
   ipcMain.on("ping", () => console.log("pong"));
 
   createWindow();
+
+  const icon = nativeImage.createFromPath(trayIcon);
+  tray = new Tray(icon);
+  tray.setToolTip("Hoku Clipboard");
+  tray.on("click", toggleTrayWindow);
 
   app.on("activate", function () {
     // On macOS it's common to re-create a window in the app when the
@@ -72,3 +95,26 @@ app.on("window-all-closed", () => {
 
 // In this file you can include the rest of your app's specific main process
 // code. You can also put them in separate files and require them here.
+//
+function toggleTrayWindow(): void {
+  if (!mainWindow) return;
+
+  if (mainWindow.isVisible()) {
+    mainWindow.hide();
+  } else {
+    const trayBounds = tray!.getBounds();
+    const windowBounds = mainWindow.getBounds();
+
+    const x = Math.round(
+      trayBounds.x + trayBounds.width / 2 - windowBounds.width / 2,
+    );
+    const y =
+      process.platform === "darwin"
+        ? Math.round(trayBounds.y + trayBounds.height + 4)
+        : Math.round(trayBounds.y - windowBounds.height);
+
+    mainWindow.setPosition(x, y, false);
+    mainWindow.show();
+    mainWindow.focus();
+  }
+}
