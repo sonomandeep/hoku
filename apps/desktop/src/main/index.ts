@@ -95,26 +95,29 @@ app.on("window-all-closed", () => {
 
 // In this file you can include the rest of your app's specific main process
 // code. You can also put them in separate files and require them here.
-//
+
 function toggleTrayWindow(): void {
-  if (!mainWindow) return;
-
-  if (mainWindow.isVisible()) {
-    mainWindow.hide();
-  } else {
-    const trayBounds = tray!.getBounds();
-    const windowBounds = mainWindow.getBounds();
-
-    const x = Math.round(
-      trayBounds.x + trayBounds.width / 2 - windowBounds.width / 2,
-    );
-    const y =
-      process.platform === "darwin"
-        ? Math.round(trayBounds.y + trayBounds.height + 4)
-        : Math.round(trayBounds.y - windowBounds.height);
-
-    mainWindow.setPosition(x, y, false);
-    mainWindow.show();
-    mainWindow.focus();
+  if (mainWindow) {
+    mainWindow.close(); // forza distruzione
+    mainWindow = null;
   }
+
+  createWindow(); // crea nuova finestra nel desktop attivo
+  positionAndShowTrayWindow();
+}
+
+function positionAndShowTrayWindow(): void {
+  if (!mainWindow || !tray) return;
+
+  const trayBounds = tray.getBounds();
+  const windowBounds = mainWindow.getBounds();
+
+  const x = Math.round(
+    trayBounds.x + trayBounds.width / 2 - windowBounds.width / 2,
+  );
+  const y = Math.round(trayBounds.y + trayBounds.height + 4);
+
+  mainWindow.setPosition(x, y, false);
+  mainWindow.show();
+  mainWindow.focus();
 }
