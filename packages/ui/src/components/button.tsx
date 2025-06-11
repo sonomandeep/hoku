@@ -23,11 +23,19 @@ export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {}
 
-export function Button({ className, variant, size, ...props }: ButtonProps) {
+export function Button({
+  className,
+  variant,
+  size,
+  children,
+  ...props
+}: ButtonProps) {
   return (
     <HeadlessButton
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
-    />
+    >
+      {() => <>{children}</>}
+    </HeadlessButton>
   );
 }
