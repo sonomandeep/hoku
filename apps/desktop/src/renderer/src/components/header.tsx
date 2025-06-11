@@ -1,3 +1,7 @@
 export default function Header() {
-  return <div>Hoku</div>;
+  return (
+    <section className="p-4">
+      <h1>Hoku</h1>
+    </section>
+  );
 }

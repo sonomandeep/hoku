@@ -14,7 +14,7 @@ function App(): React.JSX.Element {
   }, []);
 
   return (
-    <main className="h-screen w-full bg-neutral-100/50 dark:bg-neutral-900/50">
+    <main className="h-screen w-full bg-neutral-100/50 dark:bg-neutral-900/50 text-neutral-900 dark:text-neutral-100">
       <Header />
     </main>
   );
