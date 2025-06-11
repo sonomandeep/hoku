@@ -108,7 +108,7 @@ function ClipboardEntry({
       tabIndex={0}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
-      className="relative flex flex-col gap-2 w-full p-2 rounded-lg hover:bg-neutral-100/5 outline-none focus-visible:bg-neutral-100/5 overflow-clip"
+      className="relative flex flex-col gap-2 w-full p-2 rounded-lg cursor-pointer hover:bg-neutral-100/5 outline-none focus-visible:bg-neutral-100/5 overflow-clip"
     >
       <p>{entry.content}</p>
 
