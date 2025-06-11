@@ -1,0 +1,29 @@
+{
+  "name": "@hoku/ui",
+  "version": "0.0.0",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "lint": "eslint --cache .",
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "clean": "rm -rf dist"
+  },
+  "description": "",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.11.1",
+  "devDependencies": {
+    "@hoku/eslint-config": "workspace:*",
+    "@hoku/typescript-config": "workspace:*",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3",
+    "eslint": "^9.24.0"
+  },
+  "peerDependencies": {
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  }
+}
