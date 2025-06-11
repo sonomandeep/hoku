@@ -76,8 +76,29 @@ function ClipboardEntry({
 }: {
   entry: { id: string; content: string; date: string; device: string };
 }) {
+  const handleCopy = async (text: string) => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (err) {
+      console.error("Clipboard copy failed:", err);
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      if (entry) {
+        handleCopy(entry.content);
+      }
+    }
+  };
+
   return (
-    <div className="flex flex-col gap-2 w-full p-2 hover:bg-neutral-100/5 rounded-lg">
+    <div
+      tabIndex={0}
+      className="flex flex-col gap-2 w-full p-2 rounded-lg hover:bg-neutral-100/5 outline-none focus-visible:bg-neutral-100/5"
+      onKeyDown={handleKeyDown}
+    >
       <p>{entry.content}</p>
 
       <div className="w-full text-neutral-400 inline-flex text-sm items-center justify-between">
