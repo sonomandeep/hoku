@@ -1,9 +1,33 @@
+import { cn } from "@/lib/utils";
 import { Button as HeadlessButton } from "@headlessui/react";
+import { cva, type VariantProps } from "class-variance-authority";
 
-export function Button() {
+const buttonVariants = cva("text-neutral-100 text-sm", {
+  variants: {
+    variant: {
+      default: "bg-neutral-900 rounded-lg",
+    },
+    size: {
+      default: "h-10 py-2 px-4",
+      sm: "h-9 px-3 rounded-md",
+      lg: "h-11 px-8 rounded-md",
+    },
+  },
+  defaultVariants: {
+    variant: "default",
+    size: "default",
+  },
+});
+
+export interface ButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    VariantProps<typeof buttonVariants> {}
+
+export function Button({ className, variant, size, ...props }: ButtonProps) {
   return (
-    <HeadlessButton className="inline-flex items-center gap-2 rounded-md bg-gray-700 px-3 py-1.5 text-sm/6 font-semibold text-white shadow-inner shadow-white/10 focus:not-data-focus:outline-none data-focus:outline data-focus:outline-white data-hover:bg-gray-600 data-open:bg-gray-700">
-      Click Me!
-    </HeadlessButton>
+    <HeadlessButton
+      className={cn(buttonVariants({ variant, size, className }))}
+      {...props}
+    />
   );
 }
