@@ -29,6 +29,7 @@
     "react-dom": "19.0.0"
   },
   "dependencies": {
+    "@headlessui/react": "^2.2.4",
     "@tailwindcss/postcss": "^4.1.9",
     "postcss": "^8.5.4",
     "tailwindcss": "^4.1.8"
