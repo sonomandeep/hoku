@@ -1,5 +1,5 @@
-import { Button } from "@hoku/ui";
 import { useEffect } from "react";
+import Header from "./components/header";
 
 function App(): React.JSX.Element {
   useEffect(() => {
@@ -15,10 +15,7 @@ function App(): React.JSX.Element {
 
   return (
     <main className="h-screen w-full">
-      <div className="h-full w-full flex items-center justify-center">
-        <h1 className="text-neutral-100">Hoku</h1>
-        <Button>Click me!</Button>
-      </div>
+      <Header />
     </main>
   );
 }
