@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 const entries = [
   {
     id: "1",
@@ -76,9 +78,13 @@ function ClipboardEntry({
 }: {
   entry: { id: string; content: string; date: string; device: string };
 }) {
+  const [copied, setCopied] = useState(false);
+
   const handleCopy = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 250);
     } catch (err) {
       console.error("Clipboard copy failed:", err);
     }
@@ -93,11 +99,16 @@ function ClipboardEntry({
     }
   };
 
+  const handleClick = () => {
+    handleCopy(entry.content);
+  };
+
   return (
     <div
       tabIndex={0}
-      className="flex flex-col gap-2 w-full p-2 rounded-lg hover:bg-neutral-100/5 outline-none focus-visible:bg-neutral-100/5"
+      onClick={handleClick}
       onKeyDown={handleKeyDown}
+      className="relative flex flex-col gap-2 w-full p-2 rounded-lg hover:bg-neutral-100/5 outline-none focus-visible:bg-neutral-100/5 overflow-clip"
     >
       <p>{entry.content}</p>
 
@@ -105,6 +116,12 @@ function ClipboardEntry({
         <span>{entry.date}</span>
         <span>{entry.device}</span>
       </div>
+
+      {copied && (
+        <div className="absolute inset-0 flex items-center justify-center bg-neutral-600 text-xs animate-fadeInOut">
+          Copied
+        </div>
+      )}
     </div>
   );
 }
