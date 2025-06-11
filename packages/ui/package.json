@@ -18,12 +18,17 @@
   "devDependencies": {
     "@hoku/eslint-config": "workspace:*",
     "@hoku/typescript-config": "workspace:*",
+    "eslint": "^9.24.0",
     "tsup": "^8.5.0",
-    "typescript": "^5.8.3",
-    "eslint": "^9.24.0"
+    "typescript": "^5.8.3"
   },
   "peerDependencies": {
     "react": "19.0.0",
     "react-dom": "19.0.0"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4.1.9",
+    "postcss": "^8.5.4",
+    "tailwindcss": "^4.1.8"
   }
 }
