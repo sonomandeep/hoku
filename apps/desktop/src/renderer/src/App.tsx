@@ -1,3 +1,4 @@
+import { Button } from "@hoku/ui";
 import { useEffect } from "react";
 
 function App(): React.JSX.Element {
@@ -16,6 +17,7 @@ function App(): React.JSX.Element {
     <main className="h-screen w-full">
       <div className="h-full w-full flex items-center justify-center">
         <h1 className="text-neutral-100">Hoku</h1>
+        <Button>Click me!</Button>
       </div>
     </main>
   );

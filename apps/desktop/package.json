@@ -1,9 +1,9 @@
 {
   "name": "desktop",
-  "version": "1.0.0",
+  "version": "0.0.0",
   "description": "An Electron application with React and TypeScript",
   "main": "./out/main/index.js",
-  "author": "example.com",
+  "author": "mando@tryhoku.com",
   "homepage": "https://electron-vite.org",
   "scripts": {
     "format": "prettier --write .",
@@ -23,6 +23,7 @@
   "dependencies": {
     "@electron-toolkit/preload": "^3.0.1",
     "@electron-toolkit/utils": "^4.0.0",
+    "@hoku/ui": "workspace:*",
     "@tailwindcss/vite": "^4.1.8",
     "electron-updater": "^6.3.9",
     "tailwindcss": "^4.1.8"
