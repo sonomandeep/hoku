@@ -63,7 +63,7 @@ const entries = [
 
 export default function Content() {
   return (
-    <div className="flex-1 p-2 flex flex-col gap-2">
+    <div className="flex-1 overflow-y-auto p-2 flex flex-col gap-2 scroll-hidden outline-none">
       {entries.map((entry) => (
         <ClipboardEntry key={entry.id} entry={entry} />
       ))}
@@ -77,7 +77,7 @@ function ClipboardEntry({
   entry: { id: string; content: string; date: string; device: string };
 }) {
   return (
-    <div className="flex flex-col gap-2 w-full p-2">
+    <div className="flex flex-col gap-2 w-full p-2 hover:bg-neutral-100/5 rounded-lg">
       <p>{entry.content}</p>
 
       <div className="w-full text-neutral-400 inline-flex text-sm items-center justify-between">
