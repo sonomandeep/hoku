@@ -23,6 +23,7 @@
   "dependencies": {
     "@electron-toolkit/preload": "^3.0.1",
     "@electron-toolkit/utils": "^4.0.0",
+    "@heroicons/react": "^2.2.0",
     "@hoku/ui": "workspace:*",
     "@tailwindcss/vite": "^4.1.8",
     "electron-updater": "^6.3.9",

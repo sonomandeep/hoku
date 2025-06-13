@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { MagnifyingGlassIcon } from "@heroicons/react/16/solid";
 
 export default function Header() {
   const ref = useRef<HTMLInputElement>(null);
@@ -6,17 +7,18 @@ export default function Header() {
   useEffect(() => {
     const timeout = setTimeout(() => {
       ref.current?.focus();
-    }, 100); // Aggiungi un piccolo delay se necessario
+    }, 100);
 
     return () => clearTimeout(timeout);
   }, []);
 
   return (
-    <section className="border-b border-b-neutral-100/5">
+    <section className="relative inline-flex items-center border-b border-b-neutral-100/5">
+      <MagnifyingGlassIcon className="absolute left-4 size-4 text-neutral-400" />
       <input
         ref={ref}
         placeholder="Search your clipboard..."
-        className="w-full p-4 placeholder:text-neutral-400 outline-none ring-0"
+        className="w-full p-4 pl-10 placeholder:text-neutral-400 outline-none ring-0"
       />
     </section>
   );
