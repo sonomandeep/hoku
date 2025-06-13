@@ -19,7 +19,7 @@ function createWindow(): void {
   // Create the browser window.
   mainWindow = new BrowserWindow({
     width: 360,
-    height: 456,
+    height: 0,
     show: false,
     frame: false,
     resizable: false,
@@ -49,6 +49,10 @@ function createWindow(): void {
 
   mainWindow.on("blur", () => {
     mainWindow?.hide();
+  });
+
+  mainWindow.once("ready-to-show", () => {
+    mainWindow?.setSize(360, 456);
   });
 }
 
