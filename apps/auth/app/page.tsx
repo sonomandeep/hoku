@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState } from "react";
-import { signUp } from "./actions";
+import { signUp } from "./lib/actions";
 
 export default function Home() {
   const [state, action, isPending] = useActionState(signUp, {
@@ -16,6 +16,7 @@ export default function Home() {
         <form action={action} className="flex flex-col gap-2.5">
           <input
             placeholder="example@email.com"
+            name="email"
             type="email"
             defaultValue={state.email}
             className="py-2 px-4 border border-neutral-200 rounded-lg"
