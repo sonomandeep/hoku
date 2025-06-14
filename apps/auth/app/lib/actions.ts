@@ -16,7 +16,7 @@ export async function signUp(
   const { data, error } = await supabase.auth.signInWithOtp({
     email,
     options: {
-      emailRedirectTo: "http://localhost:3000?status=success",
+      emailRedirectTo: `http://localhost:3000/auth/success`,
     },
   });
 
