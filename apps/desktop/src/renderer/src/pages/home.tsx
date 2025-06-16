@@ -1,9 +1,9 @@
+import Content from "@renderer/components/content";
+import Footer from "@renderer/components/footer";
+import Header from "@renderer/components/header";
 import { useEffect } from "react";
-import Header from "./components/header";
-import Content from "./components/content";
-import Footer from "./components/footer";
 
-function App(): React.JSX.Element {
+export default function Home() {
   useEffect(() => {
     const handleKeyDown: (event: KeyboardEvent) => void = (e) => {
       if (e.key === "Escape") {
@@ -23,5 +23,3 @@ function App(): React.JSX.Element {
     </main>
   );
 }
-
-export default App;
