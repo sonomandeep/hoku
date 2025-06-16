@@ -5,7 +5,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router";
 import KeyboardListener from "./components/keyboard-listener";
-import { Home } from "./pages";
+import { Home, SignIn } from "./pages";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -16,7 +16,7 @@ createRoot(document.getElementById("root")!).render(
         <Route index element={<Home />} />
 
         <Route path="auth">
-          <Route path="sign-in" element={<main>Sign In</main>} />
+          <Route path="sign-in" element={<SignIn />} />
         </Route>
       </Routes>
     </BrowserRouter>
