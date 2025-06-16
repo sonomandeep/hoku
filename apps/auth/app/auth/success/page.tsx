@@ -1,12 +1,14 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 
 export default function Page() {
+  const router = useRouter();
+
   useEffect(() => {
-    // handle navigation to client
-    // pass data from window.location.hash.substring(1)
-  }, []);
+    router.push(`hoku-clipboard://${window.location.hash.substring(1)}`);
+  }, [router]);
 
   return (
     <main className="h-screen w-full flex items-center justify-center">

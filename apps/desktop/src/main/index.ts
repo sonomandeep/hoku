@@ -6,11 +6,22 @@ import {
   nativeImage,
   ipcMain,
   globalShortcut,
+  dialog,
 } from "electron";
-import { join } from "path";
+import { join, resolve } from "path";
 import { electronApp, optimizer, is } from "@electron-toolkit/utils";
 import icon from "../../resources/icon.png?asset";
 import trayIcon from "../../resources/tray.png?asset";
+
+if (process.defaultApp) {
+  if (process.argv.length >= 2) {
+    app.setAsDefaultProtocolClient("hoku-clipboard", process.execPath, [
+      resolve(process.argv[1]),
+    ]);
+  }
+} else {
+  app.setAsDefaultProtocolClient("hoku-clipboard");
+}
 
 let tray: Tray | null = null;
 let mainWindow: BrowserWindow | null = null;
@@ -94,6 +105,10 @@ app.whenReady().then(() => {
     // dock icon is clicked and there are no other windows open.
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
   });
+});
+
+app.on("open-url", (event, url) => {
+  dialog.showErrorBox("Welcome Back", `You arrived from: ${url}`);
 });
 
 // Quit when all windows are closed, except on macOS. There, it's common
