@@ -1,9 +1,13 @@
 import Content from "@renderer/components/content";
 import Footer from "@renderer/components/footer";
 import Header from "@renderer/components/header";
+import { useAuthContext } from "@renderer/lib/contexts/auth.context";
 import { useEffect } from "react";
+import { Navigate } from "react-router";
 
 export default function Home() {
+  const { user, loading } = useAuthContext();
+
   useEffect(() => {
     const handleKeyDown: (event: KeyboardEvent) => void = (e) => {
       if (e.key === "Escape") {
@@ -14,6 +18,9 @@ export default function Home() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
+
+  if (loading) return null;
+  if (!user) return <Navigate to="/auth/sign-in" />;
 
   return (
     <main className="h-screen w-full flex flex-col bg-neutral-100/50 dark:bg-neutral-900/50 text-neutral-900 dark:text-neutral-100">

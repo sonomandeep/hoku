@@ -4,6 +4,7 @@ declare global {
   interface Window {
     electron: ElectronAPI;
     api: {
+      openExternal: (url: string) => void;
       hideTrayWindow: () => void;
     };
   }

@@ -1,8 +1,9 @@
-import { contextBridge, ipcRenderer } from "electron";
+import { contextBridge, ipcRenderer, shell } from "electron";
 import { electronAPI } from "@electron-toolkit/preload";
 
 // Custom APIs for renderer
 const api = {
+  openExternal: (url: string) => shell.openExternal(url),
   hideTrayWindow: () => ipcRenderer.send("hide-tray"),
 };
 
