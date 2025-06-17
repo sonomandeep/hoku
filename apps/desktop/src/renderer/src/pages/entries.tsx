@@ -3,12 +3,8 @@ import Footer from "@renderer/components/footer";
 import Header from "@renderer/components/header";
 import { useEffect } from "react";
 
-export default function Home() {
+export default function Entries() {
   useEffect(() => {
-    window.electron.ipcRenderer.invoke("check-auth-session").then((session) => {
-      console.log({ session });
-    });
-
     const handleKeyDown: (event: KeyboardEvent) => void = (e) => {
       if (e.key === "Escape") {
         window.api.hideTrayWindow();
