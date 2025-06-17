@@ -5,7 +5,7 @@ export default function SignIn() {
 
       <button
         onClick={() => {
-          window.api.openExternal("https://www.google.com");
+          window.api.openExternal(import.meta.env.VITE_AUTH_URL);
         }}
       >
         Sign In

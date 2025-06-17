@@ -5,6 +5,12 @@ declare global {
     electron: ElectronAPI;
     api: {
       openExternal: (url: string) => void;
+      onSignIn: (
+        callback: (tokens: {
+          access_token: string;
+          refresh_token: string;
+        }) => void,
+      ) => void;
       hideTrayWindow: () => void;
     };
   }

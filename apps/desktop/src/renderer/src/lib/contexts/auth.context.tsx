@@ -1,6 +1,7 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useEffect, useState } from "react";
 import { supabase } from "../supabase";
+import { useNavigate } from "react-router";
 
 export type AuthState = {
   user: unknown | null;
@@ -21,8 +22,22 @@ export default function AuthContextProvider({
 }) {
   const [user, setUser] = useState<unknown | null>(defaultState.user);
   const [loading, setLoading] = useState(defaultState.loading);
+  const navigate = useNavigate();
 
   useEffect(() => {
+    window.api.onSignIn(async ({ access_token, refresh_token }) => {
+      const { data, error } = await supabase.auth.setSession({
+        access_token,
+        refresh_token,
+      });
+
+      if (error) {
+        console.error("Error occured while saving session:", error);
+      } else {
+        console.log("Session successfully saved.", data);
+      }
+    });
+
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
       setLoading(false);
@@ -36,6 +51,12 @@ export default function AuthContextProvider({
 
     return () => subscription.unsubscribe();
   }, []);
+
+  useEffect(() => {
+    if (user) {
+      navigate("/");
+    }
+  }, [user]);
 
   return (
     <AuthContext.Provider value={{ user, loading }}>

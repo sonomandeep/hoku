@@ -9,8 +9,8 @@ import AuthContextProvider from "./lib/contexts/auth.context";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <AuthContextProvider>
-      <BrowserRouter>
+    <BrowserRouter>
+      <AuthContextProvider>
         <Routes>
           <Route index element={<Home />} />
 
@@ -18,7 +18,7 @@ createRoot(document.getElementById("root")!).render(
             <Route path="sign-in" element={<SignIn />} />
           </Route>
         </Routes>
-      </BrowserRouter>
-    </AuthContextProvider>
+      </AuthContextProvider>
+    </BrowserRouter>
   </StrictMode>,
 );

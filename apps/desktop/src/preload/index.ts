@@ -4,6 +4,11 @@ import { electronAPI } from "@electron-toolkit/preload";
 // Custom APIs for renderer
 const api = {
   openExternal: (url: string) => shell.openExternal(url),
+  onSignIn: (
+    callback: (tokens: { access_token: string; refresh_token: string }) => void,
+  ) => {
+    ipcRenderer.on("auth:session", (_, data) => callback(data));
+  },
   hideTrayWindow: () => ipcRenderer.send("hide-tray"),
 };
 
