@@ -33,7 +33,10 @@ setInterval(() => {
   if (currentContent && currentContent !== lastContent) {
     lastContent = currentContent;
 
-    mainWindow?.webContents.send("clipboard-updated", currentContent);
+    hiddenWindow?.webContents.send("clipboard:new-entry", {
+      content: currentContent,
+      timestamp: Date.now(),
+    });
   }
 }, 250);
 
@@ -134,8 +137,8 @@ app.whenReady().then(() => {
   createWindow();
 
   if (is.dev) {
-    mainWindow?.webContents.openDevTools({ mode: "detach" });
-    // hiddenWindow?.webContents.openDevTools({ mode: "detach" });
+    // mainWindow?.webContents.openDevTools({ mode: "detach" });
+    hiddenWindow?.webContents.openDevTools({ mode: "detach" });
   }
 
   const icon = nativeImage.createFromPath(trayIcon);

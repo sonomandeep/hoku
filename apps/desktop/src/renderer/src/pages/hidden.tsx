@@ -10,6 +10,10 @@ export default function Hidden() {
 
       return { isAuthenticated };
     });
+
+    window.clipboard.onNewClipboardEntry(async (entry) => {
+      console.log(entry);
+    });
   }, []);
 
   return (

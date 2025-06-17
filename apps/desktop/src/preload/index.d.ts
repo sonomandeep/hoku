@@ -19,5 +19,11 @@ declare global {
         callback: () => Promise<{ isAuthenticated: boolean }>,
       ) => void;
     };
+
+    clipboard: {
+      onNewClipboardEntry: (
+        callback: (entry: { content: string; timestamp: number }) => void,
+      ) => void;
+    };
   }
 }

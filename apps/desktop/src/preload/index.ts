@@ -25,6 +25,14 @@ const auth = {
   },
 };
 
+const clipboard = {
+  onNewClipboardEntry: (
+    callback: (entry: { content: string; timestamp: number }) => void,
+  ) => {
+    ipcRenderer.on("clipboard:new-entry", (_, entry) => callback(entry));
+  },
+};
+
 // Use `contextBridge` APIs to expose Electron APIs to
 // renderer only if context isolation is enabled, otherwise
 // just add to the DOM global.
@@ -33,6 +41,7 @@ if (process.contextIsolated) {
     contextBridge.exposeInMainWorld("electron", electronAPI);
     contextBridge.exposeInMainWorld("api", api);
     contextBridge.exposeInMainWorld("auth", auth);
+    contextBridge.exposeInMainWorld("clipboard", clipboard);
   } catch (error) {
     console.error(error);
   }
