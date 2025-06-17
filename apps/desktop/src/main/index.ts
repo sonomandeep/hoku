@@ -11,7 +11,9 @@ import {
 import { join, resolve } from "path";
 import icon from "../../resources/icon.png?asset";
 import trayIcon from "../../resources/tray.png?asset";
+import { clipboard } from "electron/common";
 
+// Setup deeplinks
 if (process.defaultApp) {
   if (process.argv.length >= 2) {
     app.setAsDefaultProtocolClient("hoku-clipboard", process.execPath, [
@@ -21,6 +23,18 @@ if (process.defaultApp) {
 } else {
   app.setAsDefaultProtocolClient("hoku-clipboard");
 }
+
+let lastContent = clipboard.readText();
+
+setInterval(() => {
+  const currentContent = clipboard.readText();
+
+  if (currentContent && currentContent !== lastContent) {
+    lastContent = currentContent;
+
+    mainWindow?.webContents.send("clipboard-updated", currentContent);
+  }
+}, 250);
 
 let tray: Tray | null = null;
 let mainWindow: BrowserWindow | null = null;
