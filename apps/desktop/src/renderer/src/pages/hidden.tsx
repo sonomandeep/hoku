@@ -12,7 +12,21 @@ export default function Hidden() {
     });
 
     window.clipboard.onNewClipboardEntry(async (entry) => {
-      console.log(entry);
+      const user = await supabase.auth.getUser();
+
+      if (!user.data || user.error) {
+        throw new Error("error fetching user");
+      }
+
+      const { data, error } = await supabase.from("clipboard_entries").insert([
+        {
+          content: entry.content,
+          user_id: user.data.user.id,
+          device_id: 1, // make dynamic
+        },
+      ]);
+
+      console.log(data, error);
     });
   }, []);
 
