@@ -93,7 +93,7 @@ function createHiddenWindow() {
   });
 
   if (is.dev && process.env["ELECTRON_RENDERER_URL"]) {
-    hiddenWindow.loadURL(`${process.env["ELECTRON_RENDERER_URL"]}hidden`);
+    hiddenWindow.loadURL(`${process.env["ELECTRON_RENDERER_URL"]}/#/hidden`);
   } else {
     hiddenWindow.loadFile(join(__dirname, "../renderer/index.html"), {
       hash: "hidden",
@@ -130,6 +130,8 @@ app.whenReady().then(() => {
   createHiddenWindow();
   createWindow();
 
+  hiddenWindow?.webContents.openDevTools({ mode: "detach" });
+
   const icon = nativeImage.createFromPath(trayIcon);
   tray = new Tray(icon);
   tray.setToolTip("Hoku Clipboard");
@@ -150,7 +152,7 @@ app.on("open-url", (event, url) => {
   const refresh_token = params.get("refresh_token");
 
   if (access_token && refresh_token) {
-    mainWindow?.webContents.send("auth:session", {
+    hiddenWindow?.webContents.send("auth:session", {
       access_token,
       refresh_token,
     });

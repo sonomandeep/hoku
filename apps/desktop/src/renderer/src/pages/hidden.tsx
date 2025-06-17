@@ -1,3 +1,9 @@
+import AuthContextProvider from "@renderer/lib/contexts/auth.context";
+
 export default function Hidden() {
-  return null;
+  return (
+    <AuthContextProvider>
+      <div>hidden window</div>
+    </AuthContextProvider>
+  );
 }
