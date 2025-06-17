@@ -13,5 +13,8 @@ declare global {
       ) => void;
       hideTrayWindow: () => void;
     };
+    auth: {
+      isAuthenticated: () => Promise<{ isAuthenticated: boolean }>;
+    };
   }
 }

@@ -3,8 +3,12 @@ import { useEffect } from "react";
 
 export default function PreFlight() {
   useEffect(() => {
-    window.electron.ipcRenderer.invoke("check-auth-session").then((session) => {
-      console.log({ session });
+    // window.electron.ipcRenderer.invoke("check-auth-session").then((session) => {
+    //   console.log({ session });
+    // });
+
+    window.auth.isAuthenticated().then(({ isAuthenticated }) => {
+      console.log({ isAuthenticated });
     });
   }, []);
 

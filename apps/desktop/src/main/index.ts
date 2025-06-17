@@ -135,7 +135,7 @@ app.whenReady().then(() => {
     // hiddenWindow?.webContents.openDevTools({ mode: "detach" });
   }
 
-  ipcMain.handle("check-auth-session", async () => {
+  ipcMain.handle("auth:is-authenticated", async () => {
     const responseChannel = "auth-session-response-" + Date.now();
 
     return new Promise((resolve) => {
