@@ -12,6 +12,7 @@ import { join, resolve } from "path";
 import icon from "../../resources/icon.png?asset";
 import trayIcon from "../../resources/tray.png?asset";
 import { clipboard } from "electron/common";
+import { registerSessionBridge } from "./ipc/session.bridge";
 
 // Setup deeplinks
 if (process.defaultApp) {
@@ -129,6 +130,8 @@ app.whenReady().then(() => {
 
   createHiddenWindow();
   createWindow();
+
+  registerSessionBridge({ tray: mainWindow!, hidden: hiddenWindow! });
 
   hiddenWindow?.webContents.openDevTools({ mode: "detach" });
 

@@ -38,6 +38,10 @@ export default function AuthContextProvider({
       }
     });
 
+    window.api.onSessionRequested(async () => {
+      console.log(await supabase.auth.getSession());
+    });
+
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
       setLoading(false);
