@@ -12,7 +12,6 @@ import { join, resolve } from "path";
 import icon from "../../resources/icon.png?asset";
 import trayIcon from "../../resources/tray.png?asset";
 import { clipboard } from "electron/common";
-import { registerSessionBridge } from "./ipc/session.bridge";
 
 // Setup deeplinks
 if (process.defaultApp) {
@@ -131,9 +130,22 @@ app.whenReady().then(() => {
   createHiddenWindow();
   createWindow();
 
-  registerSessionBridge({ tray: mainWindow!, hidden: hiddenWindow! });
+  if (is.dev) {
+    mainWindow?.webContents.openDevTools({ mode: "detach" });
+    // hiddenWindow?.webContents.openDevTools({ mode: "detach" });
+  }
 
-  hiddenWindow?.webContents.openDevTools({ mode: "detach" });
+  ipcMain.handle("check-auth-session", async () => {
+    const responseChannel = "auth-session-response-" + Date.now();
+
+    return new Promise((resolve) => {
+      ipcMain.once(responseChannel, (_, session) => {
+        resolve(session);
+      });
+
+      hiddenWindow?.webContents.send("get-auth-session", responseChannel);
+    });
+  });
 
   const icon = nativeImage.createFromPath(trayIcon);
   tray = new Tray(icon);

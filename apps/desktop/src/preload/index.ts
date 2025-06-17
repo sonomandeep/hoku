@@ -10,15 +10,6 @@ const api = {
     ipcRenderer.on("auth:session", (_, data) => callback(data));
   },
   hideTrayWindow: () => ipcRenderer.send("hide-tray"),
-  requestSession: () => {
-    ipcRenderer.send("request-session");
-  },
-  onSessionRequested: (callback: () => void) => {
-    ipcRenderer.on("get-session", () => callback());
-  },
-  sendSession: (session: { access_token: string; refresh_token: string }) => {
-    ipcRenderer.send("return-session", session);
-  },
 };
 
 // Use `contextBridge` APIs to expose Electron APIs to

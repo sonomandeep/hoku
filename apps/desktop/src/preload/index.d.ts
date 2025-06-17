@@ -12,12 +12,6 @@ declare global {
         }) => void,
       ) => void;
       hideTrayWindow: () => void;
-      requestSession: () => void;
-      onSessionRequested: (callback: () => void) => void;
-      sendSession: (tokens: {
-        access_token: string;
-        refresh_token: string;
-      }) => void;
     };
   }
 }
