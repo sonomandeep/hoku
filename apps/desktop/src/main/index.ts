@@ -38,6 +38,7 @@ setInterval(() => {
 
 let tray: Tray | null = null;
 let mainWindow: BrowserWindow | null = null;
+let hiddenWindow: BrowserWindow | null = null;
 
 function createWindow(): void {
   // Create the browser window.
@@ -80,6 +81,26 @@ function createWindow(): void {
   });
 }
 
+function createHiddenWindow() {
+  hiddenWindow = new BrowserWindow({
+    show: false,
+    width: 0,
+    height: 0,
+    webPreferences: {
+      preload: join(__dirname, "../preload/index.js"),
+      sandbox: false,
+    },
+  });
+
+  if (is.dev && process.env["ELECTRON_RENDERER_URL"]) {
+    hiddenWindow.loadURL(`${process.env["ELECTRON_RENDERER_URL"]}hidden`);
+  } else {
+    hiddenWindow.loadFile(join(__dirname, "../renderer/index.html"), {
+      hash: "hidden",
+    });
+  }
+}
+
 // This method will be called when Electron has finished
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
@@ -106,6 +127,7 @@ app.whenReady().then(() => {
     }
   });
 
+  createHiddenWindow();
   createWindow();
 
   const icon = nativeImage.createFromPath(trayIcon);
