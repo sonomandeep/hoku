@@ -12,6 +12,7 @@ import { join, resolve } from "path";
 import icon from "../../resources/icon.png?asset";
 import trayIcon from "../../resources/tray.png?asset";
 import { clipboard } from "electron/common";
+import { registerAuthHandlers } from "./ipc/auth";
 
 // Setup deeplinks
 if (process.defaultApp) {
@@ -99,6 +100,8 @@ function createHiddenWindow() {
       hash: "hidden",
     });
   }
+
+  registerAuthHandlers(hiddenWindow);
 }
 
 // This method will be called when Electron has finished
@@ -134,18 +137,6 @@ app.whenReady().then(() => {
     mainWindow?.webContents.openDevTools({ mode: "detach" });
     // hiddenWindow?.webContents.openDevTools({ mode: "detach" });
   }
-
-  ipcMain.handle("auth:is-authenticated", async () => {
-    const responseChannel = "auth-session-response-" + Date.now();
-
-    return new Promise((resolve) => {
-      ipcMain.once(responseChannel, (_, session) => {
-        resolve(session);
-      });
-
-      hiddenWindow?.webContents.send("get-auth-session", responseChannel);
-    });
-  });
 
   const icon = nativeImage.createFromPath(trayIcon);
   tray = new Tray(icon);

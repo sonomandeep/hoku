@@ -15,6 +15,9 @@ declare global {
     };
     auth: {
       isAuthenticated: () => Promise<{ isAuthenticated: boolean }>;
+      onSessionCheckRequest: (
+        callback: () => Promise<{ isAuthenticated: boolean }>,
+      ) => void;
     };
   }
 }

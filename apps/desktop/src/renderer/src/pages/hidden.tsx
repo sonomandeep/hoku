@@ -4,23 +4,12 @@ import { useEffect } from "react";
 
 export default function Hidden() {
   useEffect(() => {
-    window.electron.ipcRenderer.on(
-      "get-auth-session",
-      async (_event, responseChannel) => {
-        const { data, error } = await supabase.auth.getSession();
+    window.auth.onSessionCheckRequest(async () => {
+      const { data, error } = await supabase.auth.getSession();
+      const isAuthenticated = !!data.session?.user && !error;
 
-        if (error) {
-          console.error(error);
-          window.electron.ipcRenderer.send(responseChannel, {
-            isAuthenticated: false,
-          });
-        }
-
-        window.electron.ipcRenderer.send(responseChannel, {
-          isAuthenticated: !!data.session?.user,
-        });
-      },
-    );
+      return { isAuthenticated };
+    });
   }, []);
 
   return (

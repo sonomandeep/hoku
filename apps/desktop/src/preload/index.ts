@@ -15,6 +15,14 @@ const api = {
 const auth = {
   isAuthenticated: (): Promise<{ isAuthenticated: boolean }> =>
     ipcRenderer.invoke("auth:is-authenticated"),
+  onSessionCheckRequest: (
+    callback: () => Promise<{ isAuthenticated: boolean }>,
+  ) => {
+    ipcRenderer.on("get-auth-session", async (_, responseChannel: string) => {
+      const isAuthenticated = await callback();
+      ipcRenderer.send(responseChannel, isAuthenticated);
+    });
+  },
 };
 
 // Use `contextBridge` APIs to expose Electron APIs to
