@@ -5,17 +5,20 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router";
 import { Home, SignIn } from "./pages";
+import AuthContextProvider from "./lib/contexts/auth.context";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <BrowserRouter>
-      <Routes>
-        <Route index element={<Home />} />
+      <AuthContextProvider>
+        <Routes>
+          <Route index element={<Home />} />
 
-        <Route path="auth">
-          <Route path="sign-in" element={<SignIn />} />
-        </Route>
-      </Routes>
+          <Route path="auth">
+            <Route path="sign-in" element={<SignIn />} />
+          </Route>
+        </Routes>
+      </AuthContextProvider>
     </BrowserRouter>
   </StrictMode>,
 );

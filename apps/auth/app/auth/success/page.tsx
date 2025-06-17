@@ -7,7 +7,9 @@ export default function Page() {
   const router = useRouter();
 
   useEffect(() => {
-    router.push(`hoku-clipboard://${window.location.hash.substring(1)}`);
+    router.push(
+      `hoku-clipboard://auth/sign-in#${window.location.hash.substring(1)}`,
+    );
   }, [router]);
 
   return (

@@ -1,15 +1,14 @@
+import { electronApp, is, optimizer } from "@electron-toolkit/utils";
 import {
-  app,
-  shell,
   BrowserWindow,
   Tray,
-  nativeImage,
-  ipcMain,
+  app,
   globalShortcut,
-  dialog,
+  ipcMain,
+  nativeImage,
+  shell,
 } from "electron";
 import { join, resolve } from "path";
-import { electronApp, optimizer, is } from "@electron-toolkit/utils";
 import icon from "../../resources/icon.png?asset";
 import trayIcon from "../../resources/tray.png?asset";
 
@@ -108,7 +107,18 @@ app.whenReady().then(() => {
 });
 
 app.on("open-url", (event, url) => {
-  dialog.showErrorBox("Welcome Back", `You arrived from: ${url}`);
+  const rawHash = new URL(url).hash; // es. "#access_token=..."
+  const params = new URLSearchParams(rawHash.slice(1)); // rimuove il #
+
+  const access_token = params.get("access_token");
+  const refresh_token = params.get("refresh_token");
+
+  if (access_token && refresh_token) {
+    mainWindow?.webContents.send("auth:session", {
+      access_token,
+      refresh_token,
+    });
+  }
 });
 
 // Quit when all windows are closed, except on macOS. There, it's common
