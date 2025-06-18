@@ -11,7 +11,6 @@ import {
 import { join, resolve } from "path";
 import icon from "../../resources/icon.png?asset";
 import trayIcon from "../../resources/tray.png?asset";
-import { registerAuthHandlers } from "./ipc/auth";
 // import { clipboard } from "electron/common";
 // import { registerAuthHandlers } from "./ipc/auth";
 
@@ -75,8 +74,6 @@ function createWindow(): void {
   } else {
     mainWindow.loadFile(join(__dirname, "../renderer/index.html"));
   }
-
-  registerAuthHandlers(mainWindow);
 
   mainWindow.on("blur", () => {
     mainWindow?.hide();
