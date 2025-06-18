@@ -12,27 +12,20 @@ const api = {
   hideTrayWindow: () => ipcRenderer.send("hide-tray"),
 };
 
-const auth = {
-  isAuthenticated: (): Promise<{ isAuthenticated: boolean }> =>
-    ipcRenderer.invoke("auth:is-authenticated"),
-  onSessionCheckRequest: (
-    callback: () => Promise<{ isAuthenticated: boolean }>,
-  ) => {
-    ipcRenderer.on("get-auth-session", async (_, responseChannel: string) => {
-      const isAuthenticated = await callback();
-      ipcRenderer.send(responseChannel, isAuthenticated);
-    });
-  },
-};
+let clipboardListener:
+  | ((_event: unknown, entry: { content: string; timestamp: number }) => void)
+  | null = null;
 
 const clipboard = {
-  getEntries: async () => {
-    return ipcRenderer.invoke("clipboard:get-entries");
-  },
   onNewClipboardEntry: (
     callback: (entry: { content: string; timestamp: number }) => void,
   ) => {
-    ipcRenderer.on("clipboard:new-entry", (_, entry) => callback(entry));
+    if (clipboardListener) {
+      ipcRenderer.removeListener("clipboard:new-entry", clipboardListener);
+    }
+
+    clipboardListener = (_event, entry) => callback(entry);
+    ipcRenderer.on("clipboard:new-entry", clipboardListener);
   },
 };
 
@@ -43,7 +36,6 @@ if (process.contextIsolated) {
   try {
     contextBridge.exposeInMainWorld("electron", electronAPI);
     contextBridge.exposeInMainWorld("api", api);
-    contextBridge.exposeInMainWorld("auth", auth);
     contextBridge.exposeInMainWorld("clipboard", clipboard);
   } catch (error) {
     console.error(error);

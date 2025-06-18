@@ -1,4 +1,5 @@
 import Content from "@renderer/components/content";
+import EntriesHandler from "@renderer/components/entries-handler";
 import Footer from "@renderer/components/footer";
 import Header from "@renderer/components/header";
 import { useEffect } from "react";
@@ -20,6 +21,8 @@ export default function Entries() {
       <Header />
       <Content />
       <Footer />
+
+      <EntriesHandler />
     </main>
   );
 }
