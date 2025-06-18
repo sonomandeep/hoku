@@ -11,8 +11,8 @@ import {
 import { join, resolve } from "path";
 import icon from "../../resources/icon.png?asset";
 import trayIcon from "../../resources/tray.png?asset";
-import { clipboard } from "electron/common";
-import { registerAuthHandlers } from "./ipc/auth";
+// import { clipboard } from "electron/common";
+// import { registerAuthHandlers } from "./ipc/auth";
 
 // Setup deeplinks
 if (process.defaultApp) {
@@ -25,24 +25,23 @@ if (process.defaultApp) {
   app.setAsDefaultProtocolClient("hoku-clipboard");
 }
 
-let lastContent = clipboard.readText();
+// let lastContent = clipboard.readText();
 
-setInterval(() => {
-  const currentContent = clipboard.readText();
-
-  if (currentContent && currentContent !== lastContent) {
-    lastContent = currentContent;
-
-    hiddenWindow?.webContents.send("clipboard:new-entry", {
-      content: currentContent,
-      timestamp: Date.now(),
-    });
-  }
-}, 250);
+// setInterval(() => {
+//   const currentContent = clipboard.readText();
+//
+//   if (currentContent && currentContent !== lastContent) {
+//     lastContent = currentContent;
+//
+//     hiddenWindow?.webContents.send("clipboard:new-entry", {
+//       content: currentContent,
+//       timestamp: Date.now(),
+//     });
+//   }
+// }, 250);
 
 let tray: Tray | null = null;
 let mainWindow: BrowserWindow | null = null;
-let hiddenWindow: BrowserWindow | null = null;
 
 function createWindow(): void {
   // Create the browser window.
@@ -85,28 +84,6 @@ function createWindow(): void {
   });
 }
 
-function createHiddenWindow() {
-  hiddenWindow = new BrowserWindow({
-    show: false,
-    width: 0,
-    height: 0,
-    webPreferences: {
-      preload: join(__dirname, "../preload/index.js"),
-      sandbox: false,
-    },
-  });
-
-  if (is.dev && process.env["ELECTRON_RENDERER_URL"]) {
-    hiddenWindow.loadURL(`${process.env["ELECTRON_RENDERER_URL"]}/#/hidden`);
-  } else {
-    hiddenWindow.loadFile(join(__dirname, "../renderer/index.html"), {
-      hash: "hidden",
-    });
-  }
-
-  registerAuthHandlers(hiddenWindow);
-}
-
 // This method will be called when Electron has finished
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
@@ -133,25 +110,12 @@ app.whenReady().then(() => {
     }
   });
 
-  createHiddenWindow();
   createWindow();
+  mainWindow?.setVisibleOnAllWorkspaces(true);
 
   if (is.dev) {
-    // mainWindow?.webContents.openDevTools({ mode: "detach" });
-    hiddenWindow?.webContents.openDevTools({ mode: "detach" });
+    mainWindow?.webContents.openDevTools({ mode: "detach" });
   }
-
-  ipcMain.handle("clipboard:get-entries", async () => {
-    const responseChannel = `clipboard:response-${Date.now()}`;
-
-    return new Promise((resolve) => {
-      ipcMain.once(responseChannel, (_event, entries) => {
-        resolve(entries);
-      });
-
-      hiddenWindow?.webContents.send("clipboard:get-all", responseChannel);
-    });
-  });
 
   const icon = nativeImage.createFromPath(trayIcon);
   tray = new Tray(icon);
@@ -173,7 +137,7 @@ app.on("open-url", (event, url) => {
   const refresh_token = params.get("refresh_token");
 
   if (access_token && refresh_token) {
-    hiddenWindow?.webContents.send("auth:session", {
+    mainWindow?.webContents.send("auth:session", {
       access_token,
       refresh_token,
     });
@@ -197,12 +161,12 @@ app.on("will-quit", () => {
 // code. You can also put them in separate files and require them here.
 
 function toggleTrayWindow(): void {
-  if (mainWindow) {
-    mainWindow.close();
-    mainWindow = null;
+  if (mainWindow?.isVisible()) {
+    mainWindow.hide();
+  } else {
+    mainWindow?.show();
   }
 
-  createWindow();
   positionAndShowTrayWindow();
 }
 
