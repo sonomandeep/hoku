@@ -1,3 +1,4 @@
+import { createEntry } from "@renderer/lib/services/entries.service";
 import { supabase } from "@renderer/lib/supabase";
 
 import { useEffect } from "react";
@@ -11,13 +12,12 @@ export default function EntriesHandler() {
         throw new Error("error fetching user");
       }
 
-      await supabase.from("clipboard_entries").insert([
-        {
-          content: entry.content,
-          user_id: user.data.user.id,
-          device_id: 1, // make dynamic
-        },
-      ]);
+      const { data, error } = await createEntry({
+        content: entry.content,
+        deviceId: 1,
+      });
+
+      console.log({ data, error });
     });
   }, []);
 
