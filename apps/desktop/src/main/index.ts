@@ -8,11 +8,10 @@ import {
   nativeImage,
   shell,
 } from "electron";
+import { clipboard } from "electron/common";
 import { join, resolve } from "path";
 import icon from "../../resources/icon.png?asset";
 import trayIcon from "../../resources/tray.png?asset";
-// import { clipboard } from "electron/common";
-// import { registerAuthHandlers } from "./ipc/auth";
 
 // Setup deeplinks
 if (process.defaultApp) {
@@ -25,20 +24,20 @@ if (process.defaultApp) {
   app.setAsDefaultProtocolClient("hoku-clipboard");
 }
 
-// let lastContent = clipboard.readText();
+let lastContent = clipboard.readText();
 
-// setInterval(() => {
-//   const currentContent = clipboard.readText();
-//
-//   if (currentContent && currentContent !== lastContent) {
-//     lastContent = currentContent;
-//
-//     hiddenWindow?.webContents.send("clipboard:new-entry", {
-//       content: currentContent,
-//       timestamp: Date.now(),
-//     });
-//   }
-// }, 250);
+setInterval(() => {
+  const currentContent = clipboard.readText();
+
+  if (currentContent && currentContent !== lastContent) {
+    lastContent = currentContent;
+
+    mainWindow?.webContents.send("clipboard:new-entry", {
+      content: currentContent,
+      timestamp: Date.now(),
+    });
+  }
+}, 250);
 
 let tray: Tray | null = null;
 let mainWindow: BrowserWindow | null = null;

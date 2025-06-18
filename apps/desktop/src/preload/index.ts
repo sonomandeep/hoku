@@ -12,11 +12,20 @@ const api = {
   hideTrayWindow: () => ipcRenderer.send("hide-tray"),
 };
 
+let clipboardListener:
+  | ((_event: unknown, entry: { content: string; timestamp: number }) => void)
+  | null = null;
+
 const clipboard = {
   onNewClipboardEntry: (
     callback: (entry: { content: string; timestamp: number }) => void,
   ) => {
-    ipcRenderer.on("clipboard:new-entry", (_, entry) => callback(entry));
+    if (clipboardListener) {
+      ipcRenderer.removeListener("clipboard:new-entry", clipboardListener);
+    }
+
+    clipboardListener = (_event, entry) => callback(entry);
+    ipcRenderer.on("clipboard:new-entry", clipboardListener);
   },
 };
 
