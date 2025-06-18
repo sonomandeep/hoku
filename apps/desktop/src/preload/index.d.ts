@@ -21,6 +21,7 @@ declare global {
     };
 
     clipboard: {
+      getEntries: () => Promise<any>;
       onNewClipboardEntry: (
         callback: (entry: { content: string; timestamp: number }) => void,
       ) => void;

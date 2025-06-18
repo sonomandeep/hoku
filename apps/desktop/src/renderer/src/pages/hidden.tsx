@@ -4,21 +4,27 @@ import { supabase } from "@renderer/lib/supabase";
 import { useEffect, useState } from "react";
 
 export default function Hidden() {
-  const [entries, setEntries] = useState<Array<unknown>>([]);
+  const [entries, setEntries] = useState<Array<any>>([]);
 
   useEffect(() => {
+    getEntries().then((data) => {
+      console.log(data);
+      setEntries([...data]);
+    });
+
     window.auth.onSessionCheckRequest(async () => {
       const { data, error } = await supabase.auth.getSession();
       const isAuthenticated = !!data.session?.user && !error;
 
-      if (isAuthenticated) {
-        const fetchedEntries = await getEntries();
-
-        setEntries(fetchedEntries);
-      }
-
       return { isAuthenticated };
     });
+
+    window.electron.ipcRenderer.on(
+      "clipboard:get-all",
+      async (_event, responseChannel) => {
+        window.electron.ipcRenderer.send(responseChannel, entries);
+      },
+    );
 
     window.clipboard.onNewClipboardEntry(async (entry) => {
       const user = await supabase.auth.getUser();
@@ -35,12 +41,16 @@ export default function Hidden() {
         },
       ]);
 
-      console.log(data, error);
+      // console.log(data, error);
     });
+
+    return () => {
+      console.log("unmounted");
+    };
   }, []);
 
   useEffect(() => {
-    console.log({ entries });
+    console.log("entries updated", entries);
   }, [entries]);
 
   return (

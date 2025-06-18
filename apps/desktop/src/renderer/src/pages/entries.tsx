@@ -15,10 +15,6 @@ export default function Entries() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // useEffect(() => {
-  //   navigate("/auth/sign-in");
-  // }, [navigate]);
-
   return (
     <main className="h-screen w-full flex flex-col bg-neutral-100/50 dark:bg-neutral-900/50 text-neutral-900 dark:text-neutral-100">
       <Header />

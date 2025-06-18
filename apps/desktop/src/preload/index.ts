@@ -26,6 +26,9 @@ const auth = {
 };
 
 const clipboard = {
+  getEntries: async () => {
+    return ipcRenderer.invoke("clipboard:get-entries");
+  },
   onNewClipboardEntry: (
     callback: (entry: { content: string; timestamp: number }) => void,
   ) => {

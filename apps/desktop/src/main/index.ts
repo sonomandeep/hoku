@@ -141,6 +141,18 @@ app.whenReady().then(() => {
     hiddenWindow?.webContents.openDevTools({ mode: "detach" });
   }
 
+  ipcMain.handle("clipboard:get-entries", async () => {
+    const responseChannel = `clipboard:response-${Date.now()}`;
+
+    return new Promise((resolve) => {
+      ipcMain.once(responseChannel, (_event, entries) => {
+        resolve(entries);
+      });
+
+      hiddenWindow?.webContents.send("clipboard:get-all", responseChannel);
+    });
+  });
+
   const icon = nativeImage.createFromPath(trayIcon);
   tray = new Tray(icon);
   tray.setToolTip("Hoku Clipboard");
