@@ -8,7 +8,6 @@ export default function PreFlight() {
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data, error }) => {
-      console.log(data);
       if (!data.session || error) {
         if (error) console.error("Error fetching session", error);
         return navigate("/auth/sign-in");

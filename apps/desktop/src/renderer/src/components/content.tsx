@@ -1,17 +1,18 @@
-import { format, formatRelative } from "date-fns";
+import { getEntries } from "@renderer/lib/services/entires.service";
+import { formatRelative } from "date-fns";
 import { useEffect, useState } from "react";
 
 export default function Content() {
   const [entries, setEntries] = useState<Array<any>>([]);
 
   useEffect(() => {
-    window.clipboard.getEntries().then((entries) => {
+    getEntries().then((entries) => {
       setEntries(entries);
     });
   }, []);
 
   return (
-    <div className="flex-1 overflow-y-auto p-2 flex flex-col gap-2 scroll-hidden outline-none">
+    <div className="flex-1 overflow-y-auto p-2 flex flex-col gap-1 scroll-hidden outline-none">
       {entries.map((entry) => (
         <ClipboardEntry key={entry.id} entry={entry} />
       ))}
@@ -54,11 +55,11 @@ function ClipboardEntry({
       tabIndex={0}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
-      className="relative flex flex-col gap-2 w-full p-2 rounded-lg cursor-pointer hover:bg-neutral-100/5 outline-none focus-visible:bg-neutral-100/5 overflow-clip"
+      className="relative flex flex-col gap-0.5 w-full p-2 rounded-lg cursor-pointer hover:bg-neutral-100/5 outline-none focus-visible:bg-neutral-100/5 overflow-clip"
     >
-      <p>{entry.content}</p>
+      <p className="text-sm">{entry.content}</p>
 
-      <div className="w-full text-neutral-400 inline-flex text-sm items-center justify-between">
+      <div className="w-full text-neutral-400 inline-flex text-xs items-center justify-between">
         <span>{formatRelative(entry.created_at, new Date())}</span>
         <span>{entry.device_id}</span>
       </div>
