@@ -9,10 +9,12 @@ export default function Content() {
   const setEntries = useClipboardStore((state) => state.setEntries);
 
   useEffect(() => {
-    getEntries().then((entries) => {
-      setEntries(entries);
-    });
-  }, [setEntries]);
+    if (entries.length === 0) {
+      getEntries().then((entries) => {
+        setEntries(entries);
+      });
+    }
+  }, [entries, setEntries]);
 
   return (
     <div className="flex-1 overflow-y-auto p-2 flex flex-col gap-1 scroll-hidden outline-none">
