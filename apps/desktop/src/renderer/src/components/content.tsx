@@ -1,9 +1,12 @@
-import { getEntries } from "@renderer/lib/services/entires.service";
+import { getEntries } from "@renderer/lib/services/entries.service";
 import { formatRelative } from "date-fns";
 import { useEffect, useState } from "react";
+import { Tables } from "../lib/database.types";
 
 export default function Content() {
-  const [entries, setEntries] = useState<Array<any>>([]);
+  const [entries, setEntries] = useState<Array<Tables<"clipboard_entries">>>(
+    [],
+  );
 
   useEffect(() => {
     getEntries().then((entries) => {
@@ -20,11 +23,7 @@ export default function Content() {
   );
 }
 
-function ClipboardEntry({
-  entry,
-}: {
-  entry: { id: string; content: string; created_at: string; device_id: string };
-}) {
+function ClipboardEntry({ entry }: { entry: Tables<"clipboard_entries"> }) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async (text: string) => {
