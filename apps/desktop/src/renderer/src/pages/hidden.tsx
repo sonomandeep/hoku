@@ -1,17 +1,10 @@
 import AuthContextProvider from "@renderer/lib/contexts/auth.context";
 import { getEntries } from "@renderer/lib/services/entires.service";
 import { supabase } from "@renderer/lib/supabase";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 
 export default function Hidden() {
-  const [entries, setEntries] = useState<Array<any>>([]);
-
   useEffect(() => {
-    getEntries().then((data) => {
-      console.log(data);
-      setEntries([...data]);
-    });
-
     window.auth.onSessionCheckRequest(async () => {
       const { data, error } = await supabase.auth.getSession();
       const isAuthenticated = !!data.session?.user && !error;
@@ -22,6 +15,7 @@ export default function Hidden() {
     window.electron.ipcRenderer.on(
       "clipboard:get-all",
       async (_event, responseChannel) => {
+        const entries = await getEntries();
         window.electron.ipcRenderer.send(responseChannel, entries);
       },
     );
@@ -33,25 +27,15 @@ export default function Hidden() {
         throw new Error("error fetching user");
       }
 
-      const { data, error } = await supabase.from("clipboard_entries").insert([
+      await supabase.from("clipboard_entries").insert([
         {
           content: entry.content,
           user_id: user.data.user.id,
           device_id: 1, // make dynamic
         },
       ]);
-
-      // console.log(data, error);
     });
-
-    return () => {
-      console.log("unmounted");
-    };
   }, []);
-
-  useEffect(() => {
-    console.log("entries updated", entries);
-  }, [entries]);
 
   return (
     <AuthContextProvider>
