@@ -3,22 +3,22 @@ import "./assets/main.css";
 
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Route, Routes } from "react-router";
-import { Home, SignIn } from "./pages";
-import AuthContextProvider from "./lib/contexts/auth.context";
+import { HashRouter, Route, Routes } from "react-router";
+import { Hidden, Entries, PreFlight, SignIn } from "./pages";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <BrowserRouter>
-      <AuthContextProvider>
-        <Routes>
-          <Route index element={<Home />} />
+    <HashRouter>
+      <Routes>
+        <Route index element={<PreFlight />} />
 
-          <Route path="auth">
-            <Route path="sign-in" element={<SignIn />} />
-          </Route>
-        </Routes>
-      </AuthContextProvider>
-    </BrowserRouter>
+        <Route path="entries" element={<Entries />} />
+        <Route path="hidden" element={<Hidden />} />
+
+        <Route path="auth">
+          <Route path="sign-in" element={<SignIn />} />
+        </Route>
+      </Routes>
+    </HashRouter>
   </StrictMode>,
 );

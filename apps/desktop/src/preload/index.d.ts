@@ -13,5 +13,18 @@ declare global {
       ) => void;
       hideTrayWindow: () => void;
     };
+    auth: {
+      isAuthenticated: () => Promise<{ isAuthenticated: boolean }>;
+      onSessionCheckRequest: (
+        callback: () => Promise<{ isAuthenticated: boolean }>,
+      ) => void;
+    };
+
+    clipboard: {
+      getEntries: () => Promise<any>;
+      onNewClipboardEntry: (
+        callback: (entry: { content: string; timestamp: number }) => void,
+      ) => void;
+    };
   }
 }

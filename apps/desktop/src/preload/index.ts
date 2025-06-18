@@ -12,6 +12,30 @@ const api = {
   hideTrayWindow: () => ipcRenderer.send("hide-tray"),
 };
 
+const auth = {
+  isAuthenticated: (): Promise<{ isAuthenticated: boolean }> =>
+    ipcRenderer.invoke("auth:is-authenticated"),
+  onSessionCheckRequest: (
+    callback: () => Promise<{ isAuthenticated: boolean }>,
+  ) => {
+    ipcRenderer.on("get-auth-session", async (_, responseChannel: string) => {
+      const isAuthenticated = await callback();
+      ipcRenderer.send(responseChannel, isAuthenticated);
+    });
+  },
+};
+
+const clipboard = {
+  getEntries: async () => {
+    return ipcRenderer.invoke("clipboard:get-entries");
+  },
+  onNewClipboardEntry: (
+    callback: (entry: { content: string; timestamp: number }) => void,
+  ) => {
+    ipcRenderer.on("clipboard:new-entry", (_, entry) => callback(entry));
+  },
+};
+
 // Use `contextBridge` APIs to expose Electron APIs to
 // renderer only if context isolation is enabled, otherwise
 // just add to the DOM global.
@@ -19,6 +43,8 @@ if (process.contextIsolated) {
   try {
     contextBridge.exposeInMainWorld("electron", electronAPI);
     contextBridge.exposeInMainWorld("api", api);
+    contextBridge.exposeInMainWorld("auth", auth);
+    contextBridge.exposeInMainWorld("clipboard", clipboard);
   } catch (error) {
     console.error(error);
   }
