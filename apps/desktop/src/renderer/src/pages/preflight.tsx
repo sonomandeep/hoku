@@ -1,3 +1,4 @@
+import { supabase } from "@renderer/lib/supabase";
 import { LoaderCircleIcon } from "lucide-react";
 import { useEffect } from "react";
 import { useNavigate } from "react-router";
@@ -6,8 +7,9 @@ export default function PreFlight() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    window.auth.isAuthenticated().then(({ isAuthenticated }) => {
-      if (!isAuthenticated) {
+    supabase.auth.getSession().then(({ data, error }) => {
+      if (!data.session || error) {
+        if (error) console.error("Error fetching session", error);
         return navigate("/auth/sign-in");
       }
 
