@@ -1,12 +1,21 @@
 import AuthContextProvider from "@renderer/lib/contexts/auth.context";
+import { getEntries } from "@renderer/lib/services/entires.service";
 import { supabase } from "@renderer/lib/supabase";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 
 export default function Hidden() {
+  const [entries, setEntries] = useState<Array<unknown>>([]);
+
   useEffect(() => {
     window.auth.onSessionCheckRequest(async () => {
       const { data, error } = await supabase.auth.getSession();
       const isAuthenticated = !!data.session?.user && !error;
+
+      if (isAuthenticated) {
+        const fetchedEntries = await getEntries();
+
+        setEntries(fetchedEntries);
+      }
 
       return { isAuthenticated };
     });
@@ -29,6 +38,10 @@ export default function Hidden() {
       console.log(data, error);
     });
   }, []);
+
+  useEffect(() => {
+    console.log({ entries });
+  }, [entries]);
 
   return (
     <AuthContextProvider>
