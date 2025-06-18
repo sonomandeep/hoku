@@ -2,17 +2,17 @@ import { getEntries } from "@renderer/lib/services/entries.service";
 import { formatRelative } from "date-fns";
 import { useEffect, useState } from "react";
 import { Tables } from "../lib/database.types";
+import useClipboardStore from "@renderer/lib/store/clipboard.store";
 
 export default function Content() {
-  const [entries, setEntries] = useState<Array<Tables<"clipboard_entries">>>(
-    [],
-  );
+  const entries = useClipboardStore((state) => state.entries);
+  const setEntries = useClipboardStore((state) => state.setEntries);
 
   useEffect(() => {
     getEntries().then((entries) => {
       setEntries(entries);
     });
-  }, []);
+  }, [setEntries]);
 
   return (
     <div className="flex-1 overflow-y-auto p-2 flex flex-col gap-1 scroll-hidden outline-none">
