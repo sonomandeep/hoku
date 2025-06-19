@@ -17,7 +17,7 @@ export default function Content() {
   }, [entries, setEntries]);
 
   return (
-    <div className="flex-1 overflow-y-auto p-2 flex flex-col gap-1 scroll-hidden outline-none">
+    <div className="w-full flex-1 overflow-y-auto p-2 flex flex-col gap-1 scroll-hidden outline-none">
       {entries.map((entry) => (
         <ClipboardEntry key={entry.id} entry={entry} />
       ))}
@@ -56,9 +56,9 @@ function ClipboardEntry({ entry }: { entry: Tables<"clipboard_entries"> }) {
       tabIndex={0}
       onClick={handleClick}
       onKeyDown={handleKeyDown}
-      className="relative flex flex-col gap-0.5 w-full p-2 rounded-lg cursor-pointer hover:bg-neutral-100/5 outline-none focus-visible:bg-neutral-100/5 overflow-clip"
+      className="max-w-full relative flex flex-col gap-1 w-full p-2 rounded-lg cursor-pointer hover:bg-neutral-100/5 outline-none focus-visible:bg-neutral-100/5"
     >
-      <p className="text-sm">{entry.content}</p>
+      <p className="text-sm text-nowrap truncate">{entry.content}</p>
 
       <div className="w-full text-neutral-400 inline-flex text-xs items-center justify-between">
         <span>{formatRelative(entry.created_at, new Date())}</span>

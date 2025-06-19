@@ -2,6 +2,7 @@ import Content from "@renderer/components/content";
 import EntriesHandler from "@renderer/components/entries-handler";
 import Footer from "@renderer/components/footer";
 import Header from "@renderer/components/header";
+import { Main } from "@renderer/components/layout";
 import { useEffect } from "react";
 
 export default function Entries() {
@@ -17,12 +18,12 @@ export default function Entries() {
   }, []);
 
   return (
-    <main className="h-screen w-full flex flex-col bg-neutral-100/50 dark:bg-neutral-900/50 text-neutral-900 dark:text-neutral-100">
+    <Main className="items-start gap-0 overflow-hidden">
       <Header />
       <Content />
       <Footer />
 
       <EntriesHandler />
-    </main>
+    </Main>
   );
 }
