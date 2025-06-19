@@ -2,7 +2,7 @@ import { supabase } from "@renderer/lib/supabase";
 
 export default function Footer() {
   return (
-    <section className="inline-flex justify-between items-center px-4 py-2 border-t border-t-neutral-100/5">
+    <section className="w-full inline-flex justify-between items-center px-4 py-2 border-t border-t-neutral-100/5">
       <div
         onClick={() => {
           supabase.auth.signOut();

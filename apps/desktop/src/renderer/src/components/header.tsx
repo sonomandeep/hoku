@@ -13,7 +13,7 @@ export default function Header() {
   }, []);
 
   return (
-    <section className="relative inline-flex items-center border-b border-b-neutral-100/5">
+    <section className="w-full relative inline-flex items-center border-b border-b-neutral-100/5">
       <MagnifyingGlassIcon className="absolute left-4 size-4 text-neutral-400" />
       <input
         ref={ref}

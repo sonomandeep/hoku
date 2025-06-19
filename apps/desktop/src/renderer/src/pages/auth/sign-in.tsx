@@ -1,9 +1,10 @@
 import { CornerDownLeftIcon } from "lucide-react";
 import logo from "../../assets/logo.png";
+import { Main } from "@renderer/components/layout";
 
 export default function SignIn() {
   return (
-    <main className="h-screen w-full flex flex-col gap-8 items-center justify-center bg-neutral-100/50 dark:bg-neutral-950/80 text-neutral-900 dark:text-neutral-100">
+    <Main>
       <div className="inline-flex items-center gap-2">
         <img alt="Hoku Logo" src={logo} className="h-8" />
 
@@ -28,6 +29,6 @@ export default function SignIn() {
           </button>
         </div>
       </div>
-    </main>
+    </Main>
   );
 }
