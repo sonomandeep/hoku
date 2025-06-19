@@ -12,6 +12,7 @@ import { clipboard } from "electron/common";
 import { join, resolve } from "path";
 import icon from "../../resources/icon.png?asset";
 import trayIcon from "../../resources/tray.png?asset";
+import { getDeviceData } from "./services/system.service";
 
 // Setup deeplinks
 if (process.defaultApp) {
@@ -92,6 +93,10 @@ app.whenReady().then(() => {
 
   app.dock?.hide();
 
+  // Handle device data
+  const data = getDeviceData();
+  console.log(data);
+
   // Default open or close DevTools by F12 in development
   // and ignore CommandOrControl + R in production.
   // see https://github.com/alex8088/electron-toolkit/tree/master/packages/utils
@@ -113,7 +118,7 @@ app.whenReady().then(() => {
   mainWindow?.setVisibleOnAllWorkspaces(true);
 
   if (is.dev) {
-    mainWindow?.webContents.openDevTools({ mode: "detach" });
+    // mainWindow?.webContents.openDevTools({ mode: "detach" });
   }
 
   const icon = nativeImage.createFromPath(trayIcon);
