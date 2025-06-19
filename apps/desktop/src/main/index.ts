@@ -9,6 +9,7 @@ import {
   shell,
 } from "electron";
 import { clipboard } from "electron/common";
+import os from "node:os";
 import { join, resolve } from "path";
 import icon from "../../resources/icon.png?asset";
 import trayIcon from "../../resources/tray.png?asset";
@@ -95,7 +96,9 @@ app.whenReady().then(() => {
 
   // Handle device data
   const data = getDeviceData();
-  console.log(data);
+  ipcMain.handle("device:get-info", async () => {
+    return { deviceId: data.id, systemName: os.hostname() };
+  });
 
   // Default open or close DevTools by F12 in development
   // and ignore CommandOrControl + R in production.
