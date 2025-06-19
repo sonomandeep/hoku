@@ -1,26 +1,28 @@
 import { createEntry } from "@renderer/lib/services/entries.service";
 import useClipboardStore from "@renderer/lib/store/clipboard.store";
-import { supabase } from "@renderer/lib/supabase";
+import useSystemStore from "@renderer/lib/store/system.store";
 
 import { useEffect } from "react";
 
 export default function EntriesHandler() {
+  const deviceData = useSystemStore((state) => state.deviceData);
   const saveEntry = useClipboardStore((state) => state.saveEntry);
 
   useEffect(() => {
     window.clipboard.onNewClipboardEntry(async (entry) => {
-      const user = await supabase.auth.getUser();
-
-      if (!user.data || user.error) {
-        throw new Error("error fetching user");
+      console.log("entrato", { deviceData });
+      if (!deviceData) {
+        console.error("Device data cannot be undefined", deviceData);
+        throw new Error("deviceData cannot be undefined");
       }
 
       const { data, error } = await createEntry({
         content: entry.content,
-        deviceId: 1,
+        deviceId: deviceData.id,
       });
 
       if (error || !data || !data.at(0)) {
+        console.error(error);
         throw new Error(error?.message || "Error saving entry");
       }
 

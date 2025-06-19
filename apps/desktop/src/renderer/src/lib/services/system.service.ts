@@ -2,6 +2,10 @@ import { supabase } from "../supabase";
 
 const SUPABASE_DUPLICATE_ERROR = "23505";
 
+export async function getDevice(deviceId: string) {
+  return supabase.from("devices").select().eq("device_id", deviceId).single();
+}
+
 export async function createDevice({
   deviceId,
   userId,
@@ -25,5 +29,5 @@ export async function createDevice({
     return { data, error };
   }
 
-  return { data: null, error: null };
+  return { data: data[0], error: null };
 }
