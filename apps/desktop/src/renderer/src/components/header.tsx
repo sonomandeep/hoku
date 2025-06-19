@@ -18,7 +18,7 @@ export default function Header() {
       <input
         ref={ref}
         placeholder="Search your clipboard..."
-        className="w-full p-4 pl-10 placeholder:text-neutral-400 outline-none ring-0"
+        className="w-full px-4 py-3 pl-10 placeholder:text-neutral-400 outline-none ring-0"
       />
     </section>
   );
