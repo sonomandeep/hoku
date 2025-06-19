@@ -121,7 +121,7 @@ app.whenReady().then(() => {
   mainWindow?.setVisibleOnAllWorkspaces(true);
 
   if (is.dev) {
-    // mainWindow?.webContents.openDevTools({ mode: "detach" });
+    mainWindow?.webContents.openDevTools({ mode: "detach" });
   }
 
   const icon = nativeImage.createFromPath(trayIcon);

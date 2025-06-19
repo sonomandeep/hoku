@@ -1,4 +1,5 @@
 import { Main } from "@renderer/components/layout";
+import { createDevice } from "@renderer/lib/services/system.service";
 import { supabase } from "@renderer/lib/supabase";
 import { LoaderCircleIcon } from "lucide-react";
 import { useEffect } from "react";
@@ -14,7 +15,21 @@ export default function PreFlight() {
         return navigate("/auth/sign-in");
       }
 
-      return navigate("/entries");
+      window.api.device.getDeviceInfo().then(async (device) => {
+        const deviceResponse = await createDevice({
+          ...device,
+          userId: data.session.user.id,
+        });
+
+        console.log({ deviceResponse });
+
+        if (deviceResponse.data === null && deviceResponse.error === null) {
+          navigate("/entries");
+        }
+
+        // TODO: handle createDevice error
+        throw new Error("Handle createDevice error.");
+      });
     });
   }, [navigate]);
 
