@@ -18,7 +18,7 @@ export default function Entries() {
   }, []);
 
   return (
-    <Main className="items-start gap-0">
+    <Main className="items-start gap-0 overflow-hidden">
       <Header />
       <Content />
       <Footer />
