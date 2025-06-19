@@ -12,6 +12,9 @@ declare global {
         }) => void,
       ) => void;
       hideTrayWindow: () => void;
+      device: {
+        getDeviceInfo: () => Promise<{ deviceId: string; systemName: string }>;
+      };
     };
     clipboard: {
       onNewClipboardEntry: (

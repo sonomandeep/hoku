@@ -10,6 +10,11 @@ const api = {
     ipcRenderer.on("auth:session", (_, data) => callback(data));
   },
   hideTrayWindow: () => ipcRenderer.send("hide-tray"),
+  device: {
+    getDeviceInfo: async () => {
+      return ipcRenderer.invoke("device:get-info");
+    },
+  },
 };
 
 let clipboardListener:
