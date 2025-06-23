@@ -6,10 +6,18 @@ import { useEffect } from "react";
 
 export default function EntriesHandler() {
   const deviceData = useSystemStore((state) => state.deviceData);
+  const entries = useClipboardStore((state) => state.entries);
   const saveEntry = useClipboardStore((state) => state.saveEntry);
 
   useEffect(() => {
     window.clipboard.onNewClipboardEntry(async (entry) => {
+      if (
+        entry.content.trim() === "" ||
+        entry.content === entries.at(0)?.content
+      ) {
+        return;
+      }
+
       if (!deviceData) {
         console.error("Device data cannot be undefined", deviceData);
         throw new Error("deviceData cannot be undefined");
