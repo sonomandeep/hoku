@@ -10,7 +10,6 @@ export default function EntriesHandler() {
 
   useEffect(() => {
     window.clipboard.onNewClipboardEntry(async (entry) => {
-      console.log("entrato", { deviceData });
       if (!deviceData) {
         console.error("Device data cannot be undefined", deviceData);
         throw new Error("deviceData cannot be undefined");

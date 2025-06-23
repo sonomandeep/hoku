@@ -1,24 +1,27 @@
-import { getEntries } from "@renderer/lib/services/entries.service";
 import { formatRelative } from "date-fns";
 import { useEffect, useState } from "react";
 import { Tables } from "../lib/database.types";
 import useClipboardStore from "@renderer/lib/store/clipboard.store";
+import useDevicesStore from "@renderer/lib/store/devices.store";
 
 export default function Content() {
-  const entries = useClipboardStore((state) => state.entries);
-  const setEntries = useClipboardStore((state) => state.setEntries);
+  const clipboardStore = useClipboardStore((state) => state);
+  const devicesStore = useDevicesStore((state) => state);
 
   useEffect(() => {
-    if (entries.length === 0) {
-      getEntries().then((entries) => {
-        setEntries(entries);
-      });
+    if (clipboardStore.entries.length === 0) {
+      clipboardStore.setEntries();
+      devicesStore.setDevices();
     }
-  }, [entries, setEntries]);
+  }, [clipboardStore.entries, clipboardStore.setEntries]);
+
+  useEffect(() => {
+    console.log(devicesStore.devices);
+  }, [devicesStore.devices, clipboardStore.entries]);
 
   return (
     <div className="w-full flex-1 overflow-y-auto p-2 flex flex-col gap-1 scroll-hidden outline-none">
-      {entries.map((entry) => (
+      {clipboardStore.entries.map((entry) => (
         <ClipboardEntry key={entry.id} entry={entry} />
       ))}
     </div>
@@ -26,6 +29,7 @@ export default function Content() {
 }
 
 function ClipboardEntry({ entry }: { entry: Tables<"clipboard_entries"> }) {
+  const devices = useDevicesStore((state) => state.devices);
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async (text: string) => {
@@ -62,7 +66,7 @@ function ClipboardEntry({ entry }: { entry: Tables<"clipboard_entries"> }) {
 
       <div className="w-full text-neutral-400 inline-flex text-xs items-center justify-between">
         <span>{formatRelative(entry.created_at, new Date())}</span>
-        <span>{entry.device_id}</span>
+        <span>{devices[entry.device_id].system_name || "Unknown device"}</span>
       </div>
 
       {copied && (
