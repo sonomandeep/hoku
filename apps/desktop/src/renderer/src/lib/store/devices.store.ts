@@ -14,7 +14,7 @@ import { getDevices } from "../services/devices.service";
 
 const useDevicesStore = create<{
   devices: Record<string, Tables<"devices">>;
-  setDevices: () => void;
+  setDevices: () => Promise<void>;
 }>((set) => ({
   devices: {},
   setDevices: async () => {
