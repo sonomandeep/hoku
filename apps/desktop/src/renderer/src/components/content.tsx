@@ -15,10 +15,6 @@ export default function Content() {
     }
   }, [clipboardStore.entries, clipboardStore.setEntries]);
 
-  useEffect(() => {
-    console.log(devicesStore.devices);
-  }, [devicesStore.devices, clipboardStore.entries]);
-
   return (
     <div className="w-full flex-1 overflow-y-auto p-2 flex flex-col gap-1 scroll-hidden outline-none">
       {clipboardStore.entries.map((entry) => (
@@ -66,7 +62,7 @@ function ClipboardEntry({ entry }: { entry: Tables<"clipboard_entries"> }) {
 
       <div className="w-full text-neutral-400 inline-flex text-xs items-center justify-between">
         <span>{formatRelative(entry.created_at, new Date())}</span>
-        <span>{devices[entry.device_id].system_name || "Unknown device"}</span>
+        <span>{devices[entry.device_id]?.system_name || "Unknown device"}</span>
       </div>
 
       {copied && (
