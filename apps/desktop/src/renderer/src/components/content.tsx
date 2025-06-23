@@ -3,18 +3,25 @@ import { formatRelative } from "date-fns";
 import { useEffect, useState } from "react";
 import { Tables } from "../lib/database.types";
 import useClipboardStore from "@renderer/lib/store/clipboard.store";
+import useDevicesStore from "@renderer/lib/store/devices.store";
 
 export default function Content() {
   const entries = useClipboardStore((state) => state.entries);
   const setEntries = useClipboardStore((state) => state.setEntries);
+  const devicesStore = useDevicesStore((state) => state);
 
   useEffect(() => {
+    devicesStore.setDevices();
     if (entries.length === 0) {
       getEntries().then((entries) => {
         setEntries(entries);
       });
     }
   }, [entries, setEntries]);
+
+  useEffect(() => {
+    console.log(devicesStore.devices);
+  }, [devicesStore.devices]);
 
   return (
     <div className="w-full flex-1 overflow-y-auto p-2 flex flex-col gap-1 scroll-hidden outline-none">
