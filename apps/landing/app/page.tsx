@@ -1,5 +1,5 @@
-import { ArrowRightIcon } from "lucide-react";
 import Image from "next/image";
+import { CTAForm } from "./components";
 
 export default function Home() {
   return (
@@ -37,20 +37,7 @@ export default function Home() {
       </div>
 
       <div className="flex flex-col gap-2 sm:gap-3 w-full sm:max-w-md">
-        <div className="inline-flex items-center bg-neutral-900 border border-neutral-800 rounded-full p-1 sm:p-1.5">
-          <input
-            placeholder="Your email"
-            type="email"
-            name="email"
-            className="placeholder:text-neutral-500 font-normal px-4 outline-none text-neutral-100 w-full"
-          />
-
-          <div className="flex flex-col gap-4">
-            <button className="inline-flex items-center gap-2 text-nowrap bg-neutral-100 text-neutral-900 py-2 px-4 rounded-full text-sm sm:text-base font-medium">
-              Join Waitlist <ArrowRightIcon className="size-3.5" />
-            </button>
-          </div>
-        </div>
+        <CTAForm />
 
         <span className="text-neutral-500 text-xs sm:text-sm">
           If you’ve ever emailed yourself a link — this is for you.

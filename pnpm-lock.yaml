@@ -169,6 +169,9 @@ importers:
 
   apps/landing:
     dependencies:
+      '@hoku/ui':
+        specifier: workspace:*
+        version: link:../../packages/ui
       lucide-react:
         specifier: ^0.516.0
         version: 0.516.0(react@19.1.0)
