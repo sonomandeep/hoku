@@ -1,10 +1,11 @@
 import { ArrowRightIcon } from "lucide-react";
+import Image from "next/image";
 
 export default function Home() {
   return (
     <main className="min-h-screen h-full w-full bg-neutral-950 flex flex-col items-center gap-8 justify-center overflow-hidden p-4 text-center text-sm">
-      <div className="flex flex-col items-center gap-4">
-        <div className="size-12 bg-neutral-700 rounded-full" />
+      <div className="flex flex-col items-center gap-6">
+        <Image width={40} height={40} src="/logo_dark.svg" alt="Hoku Logo" />
 
         <div className="flex flex-col gap-2">
           <h1 className="text-neutral-100 font-medium text-4xl">
