@@ -7,7 +7,15 @@ export async function joinWaitlistAction(_prev: unknown, form: FormData) {
     return { data: { email }, error: { email: "Invalid email." } };
   }
 
-  await joinWaitlist();
+  const { error } = await joinWaitlist({ email });
+
+  if (error) {
+    console.error(error);
+    return {
+      data: { email },
+      error: { email: "An error occured, please try again later." },
+    };
+  }
 
   return { data: { email }, error: null };
 }
