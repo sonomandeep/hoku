@@ -4,24 +4,39 @@ import Image from "next/image";
 export default function Home() {
   return (
     <main className="min-h-screen h-full w-full bg-neutral-950 flex flex-col items-center gap-8 justify-center overflow-hidden p-4 text-center text-sm">
-      <div className="flex flex-col items-center gap-6">
-        <Image width={40} height={40} src="/logo_dark.svg" alt="Hoku Logo" />
+      <div className="flex flex-col items-center gap-6 sm:max-w-md">
+        <Image
+          width={40}
+          height={40}
+          src="/logo_dark.svg"
+          alt="Hoku Logo"
+          className="sm:hidden"
+        />
+
+        <Image
+          width={48}
+          height={48}
+          src="/logo_dark.svg"
+          alt="Hoku Logo"
+          className="hidden sm:block"
+        />
 
         <div className="flex flex-col gap-2">
-          <h1 className="text-neutral-100 font-medium text-4xl">
+          <h1 className="text-neutral-100 font-medium text-4xl sm:text-5xl">
             Copy here.
             <br />
             Paste anywhere.
           </h1>
 
-          <p className="text-neutral-400 text-sm">
-            Keep your clipboard in sync across Mac, Windows, Linux and mobile —
-            in real time, with zero setup.
+          <p className="text-neutral-400 text-sm sm:text-base">
+            Keep your clipboard in sync across Mac, Windows,
+            <br className="hidden sm:block" />
+            Linux and mobile — in real time, with zero setup.
           </p>
         </div>
       </div>
 
-      <div className="flex flex-col gap-2 w-full">
+      <div className="flex flex-col gap-2 sm:gap-3 w-full sm:max-w-md px-2">
         <div className="inline-flex items-center bg-neutral-900 border border-neutral-800 rounded-full p-1">
           <input
             placeholder="Your email"
@@ -37,7 +52,7 @@ export default function Home() {
           </div>
         </div>
 
-        <span className="text-neutral-500 text-xs">
+        <span className="text-neutral-500 text-xs sm:text-sm">
           If you’ve ever emailed yourself a link — this is for you.
         </span>
       </div>
