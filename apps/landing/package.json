@@ -11,19 +11,22 @@
     "check-types": "tsc --noEmit"
   },
   "dependencies": {
+    "@hoku/ui": "workspace:*",
+    "lucide-react": "^0.516.0",
+    "next": "15.3.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
-    "next": "15.3.4"
+    "resend": "^4.6.0"
   },
   "devDependencies": {
     "@hoku/eslint-config": "workspace:*",
     "@hoku/typescript-config": "workspace:*",
-    "typescript": "^5",
+    "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@tailwindcss/postcss": "^4",
+    "eslint": "^9",
     "tailwindcss": "^4",
-    "eslint": "^9"
+    "typescript": "^5"
   }
 }
