@@ -12,7 +12,7 @@ export default function Footer() {
         onClick={() => {
           supabase.auth.signOut();
         }}
-        className="size-8 cursor-pointer rounded-full bg-neutral-800 flex items-center justify-center text-xs font-medium"
+        className="size-8 cursor-pointer rounded-full bg-neutral-800/60 flex items-center justify-center text-xs font-medium"
       >
         BH
       </div>
@@ -62,7 +62,7 @@ function Keys({ children }: { children: React.ReactNode }) {
 
 function Kbd({ children }: { children: React.ReactNode }) {
   return (
-    <kbd className="flex items-center justify-center bg-neutral-800 min-w-6 h-6 px-1.5 text-xs rounded-md">
+    <kbd className="flex items-center justify-center bg-neutral-800/60 min-w-6 h-6 px-1.5 text-xs rounded-md">
       {children}
     </kbd>
   );
