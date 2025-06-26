@@ -2,14 +2,22 @@
 
 import { ArrowRightIcon, LoaderCircleIcon } from "lucide-react";
 import { Button } from "./button";
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
 import { joinWaitlistAction } from "../lib/actions";
+import { useRouter } from "next/navigation";
 
 export function CTAForm() {
+  const router = useRouter();
   const [state, action, isPending] = useActionState(joinWaitlistAction, {
     data: { email: "" },
     error: null,
   });
+
+  useEffect(() => {
+    if (!!state.data.email && state.error === null) {
+      router.push("/success");
+    }
+  }, [state]);
 
   return (
     <form action={action}>
