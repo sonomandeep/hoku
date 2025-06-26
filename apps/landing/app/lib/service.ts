@@ -23,7 +23,7 @@ export async function joinWaitlist({ email }: { email: string }) {
     to: [email],
     subject: "Hello world",
     text: "Hello World!",
-    react: await EmailTemplate({ firstName: email }),
+    react: await EmailTemplate(),
   });
 
   if (send.error) {
