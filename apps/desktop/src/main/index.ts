@@ -121,7 +121,7 @@ app.whenReady().then(() => {
   mainWindow?.setVisibleOnAllWorkspaces(true);
 
   if (is.dev) {
-    mainWindow?.webContents.openDevTools({ mode: "detach" });
+    // mainWindow?.webContents.openDevTools({ mode: "detach" });
   }
 
   const icon = nativeImage.createFromPath(trayIcon);
@@ -136,7 +136,7 @@ app.whenReady().then(() => {
   });
 });
 
-app.on("open-url", (event, url) => {
+app.on("open-url", (_event, url) => {
   const rawHash = new URL(url).hash; // es. "#access_token=..."
   const params = new URLSearchParams(rawHash.slice(1)); // rimuove il #
 
