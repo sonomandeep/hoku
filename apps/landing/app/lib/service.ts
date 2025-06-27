@@ -21,8 +21,8 @@ export async function joinWaitlist({ email }: { email: string }) {
   const send = await resend.emails.send({
     from: "Mando <mando@updates.tryhoku.com>",
     to: [email],
-    subject: "Hello world",
-    text: "Hello World!",
+    subject: "You're on the list!",
+    text: "You’re on the waitlist!",
     react: await EmailTemplate(),
   });
 
