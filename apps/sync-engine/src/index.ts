@@ -1,6 +1,19 @@
 import { createNodeWebSocket } from "@hono/node-ws";
 import { serve } from "@hono/node-server";
 import { Hono } from "hono";
+import { createClient } from "@supabase/supabase-js";
+import { configDotenv } from "dotenv";
+
+configDotenv();
+
+const supabaseUrl = process.env.SUPABASE_URL;
+const supabaseKey = process.env.SUPABASE_ANON_KEY;
+
+if (!supabaseUrl || !supabaseKey) {
+  throw new Error("Missing Supabase environment variables");
+}
+
+export const supabase = createClient(supabaseUrl, supabaseKey);
 
 const app = new Hono();
 
@@ -16,9 +29,25 @@ app.get(
     onOpen(event, ws) {
       console.log("Connection opened");
     },
-    onMessage(event, ws) {
-      console.log(`Message from client: ${event.data}`);
-      ws.send(JSON.stringify({ message: "Hello from server!" }));
+    async onMessage(event, ws) {
+      const message = JSON.parse(event.data as string);
+
+      if (message.name === "new-entry") {
+        const { entry, device, session } = message.data;
+        const { data, error } = await createEntry({
+          content: entry.content,
+          deviceId: device.id,
+          session,
+        });
+
+        if (error) {
+          console.error(error);
+          return;
+        }
+
+        // Broadcast the message to all other clients.
+        ws.send(JSON.stringify(data));
+      }
     },
     onClose: () => {
       console.log("Connection closed");
@@ -36,3 +65,37 @@ const server = serve(
   },
 );
 injectWebSocket(server);
+
+async function createEntry({
+  content,
+  deviceId,
+  session,
+}: {
+  content: string;
+  deviceId: number;
+  session: any;
+}) {
+  if (!session || !session?.user) {
+    return {
+      data: null,
+      error:
+        session.error || new Error("An error occured while reading session."),
+    };
+  }
+
+  await supabase.auth.setSession({
+    access_token: session.access_token,
+    refresh_token: session.refresh_token,
+  });
+
+  const { data, error } = await supabase
+    .from("clipboard_entries")
+    .insert({
+      content: content,
+      user_id: session.user.id,
+      device_id: deviceId,
+    })
+    .select();
+
+  return { data, error };
+}

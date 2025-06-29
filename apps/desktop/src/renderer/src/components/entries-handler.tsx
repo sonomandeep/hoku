@@ -28,29 +28,24 @@ export default function EntriesHandler() {
         throw new Error("deviceData cannot be undefined");
       }
 
-      const { data: session, error } = await supabase.auth.getSession();
+      const { data } = await supabase.auth.getSession();
 
       socket.sendMessage(
         JSON.stringify({
-          device: deviceData,
-          entry,
-          session,
+          name: "new-entry",
+          data: {
+            device: deviceData,
+            entry,
+            session: data.session,
+          },
         }),
       );
-
-      // const { data, error } = await createEntry({
-      //   content: entry.content,
-      //   deviceId: deviceData.id,
-      // });
-      //
-      // if (error || !data || !data.at(0)) {
-      //   console.error(error);
-      //   throw new Error(error?.message || "Error saving entry");
-      // }
-      //
-      // saveEntry(data.at(0)!);
     });
   }, []);
+
+  useEffect(() => {
+    console.log(socket.lastMessage);
+  }, [socket.lastMessage]);
 
   return null;
 }

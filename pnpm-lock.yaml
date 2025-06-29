@@ -230,6 +230,12 @@ importers:
       '@hono/node-ws':
         specifier: ^1.1.6
         version: 1.2.0(@hono/node-server@1.14.4(hono@4.8.2))(hono@4.8.2)
+      '@supabase/supabase-js':
+        specifier: ^2.50.0
+        version: 2.50.0
+      dotenv:
+        specifier: ^17.0.0
+        version: 17.0.0
       hono:
         specifier: ^4.7.11
         version: 4.8.2
@@ -2023,6 +2029,10 @@ packages:
 
   dotenv@16.5.0:
     resolution: {integrity: sha512-m/C+AwOAr9/W1UOIZUo232ejMNnJAJtYQjUbHoNTBNTJSvqzzDh7vnrei3o3r3m9blf6ZoDkvcw0VmozNRFJxg==}
+    engines: {node: '>=12'}
+
+  dotenv@17.0.0:
+    resolution: {integrity: sha512-A0BJ5lrpJVSfnMMXjmeO0xUnoxqsBHWCoqqTnGwGYVdnctqXXUEhJOO7LxmgxJon9tEZFGpe0xPRX0h2v3AANQ==}
     engines: {node: '>=12'}
 
   dunder-proto@1.0.1:
@@ -5893,6 +5903,8 @@ snapshots:
   dotenv@16.0.3: {}
 
   dotenv@16.5.0: {}
+
+  dotenv@17.0.0: {}
 
   dunder-proto@1.0.1:
     dependencies:
