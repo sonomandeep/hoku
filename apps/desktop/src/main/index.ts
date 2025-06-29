@@ -7,6 +7,7 @@ import {
   ipcMain,
   nativeImage,
   shell,
+  screen,
 } from "electron";
 import { clipboard } from "electron/common";
 import os from "node:os";
@@ -136,7 +137,7 @@ app.whenReady().then(() => {
   });
 });
 
-app.on("open-url", (event, url) => {
+app.on("open-url", (_event, url) => {
   const rawHash = new URL(url).hash; // es. "#access_token=..."
   const params = new URLSearchParams(rawHash.slice(1)); // rimuove il #
 
@@ -177,18 +178,51 @@ function toggleTrayWindow(): void {
   positionAndShowTrayWindow();
 }
 
-function positionAndShowTrayWindow(): void {
+function positionAndShowTrayWindow() {
   if (!mainWindow || !tray) return;
 
   const trayBounds = tray.getBounds();
   const windowBounds = mainWindow.getBounds();
+  const primaryDisplay = screen.getPrimaryDisplay();
+  const taskbarPosition = getTaskbarPosition(trayBounds, primaryDisplay);
 
   const x = Math.round(
     trayBounds.x + trayBounds.width / 2 - windowBounds.width / 2,
   );
-  const y = Math.round(trayBounds.y + trayBounds.height + 4);
+
+  let y;
+  switch (taskbarPosition) {
+    case "bottom":
+      y = Math.round(trayBounds.y - windowBounds.height - 4);
+      break;
+    case "top":
+      y = Math.round(trayBounds.y + trayBounds.height + 4);
+      break;
+    case "left":
+    case "right":
+      y = Math.round(
+        trayBounds.y + trayBounds.height / 2 - windowBounds.height / 2,
+      );
+      break;
+    default:
+      y = Math.round(trayBounds.y - windowBounds.height - 4);
+  }
 
   mainWindow.setPosition(x, y, false);
   mainWindow.show();
   mainWindow.focus();
+}
+
+function getTaskbarPosition(
+  trayBounds: Electron.Rectangle,
+  display: Electron.Display,
+) {
+  const { width, height } = display.workAreaSize;
+
+  if (trayBounds.y >= height - trayBounds.height) return "bottom";
+  if (trayBounds.y <= 0) return "top";
+  if (trayBounds.x <= 0) return "left";
+  if (trayBounds.x >= width - trayBounds.width) return "right";
+
+  return "bottom"; // fallback
 }
