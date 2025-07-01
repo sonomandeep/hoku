@@ -12,6 +12,9 @@ export default function EntriesHandler() {
   const saveEntry = useClipboardStore((state) => state.saveEntry);
   const socket = useWebSocket("ws://localhost:8080/ws", {
     share: true,
+    onClose: () => {
+      console.log("disconnesso");
+    },
   });
 
   useEffect(() => {

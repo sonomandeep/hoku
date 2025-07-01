@@ -3,6 +3,7 @@ import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import { createClient } from "@supabase/supabase-js";
 import { configDotenv } from "dotenv";
+import type { WSContext } from "hono/ws";
 
 configDotenv();
 
@@ -17,6 +18,8 @@ export const supabase = createClient(supabaseUrl, supabaseKey);
 
 const app = new Hono();
 
+const clients = new Map<string, Array<WSContext>>();
+
 const { injectWebSocket, upgradeWebSocket } = createNodeWebSocket({ app });
 
 app.get("/", (c) => {
@@ -26,8 +29,32 @@ app.get("/", (c) => {
 app.get(
   "/ws",
   upgradeWebSocket((c) => ({
-    onOpen(event, ws) {
+    async onOpen(event, ws) {
       console.log("Connection opened");
+
+      const token = c.req.query("token");
+      if (!token) {
+        ws.close(1008, "Token not provided");
+        return;
+      }
+
+      // TODO: validate token & save socket in clients map
+      const { data, error } = await supabase.auth.getUser(token);
+      if (error || data === null || data.user === null) {
+        return ws.close(500, JSON.stringify(error));
+      }
+
+      const userClients = clients.get(data.user.id);
+
+      if (userClients) {
+        userClients.push(ws);
+      } else {
+        clients.set(data.user.id, [ws]);
+      }
+
+      console.log({
+        clients,
+      });
     },
     async onMessage(event, ws) {
       const message = JSON.parse(event.data as string);
