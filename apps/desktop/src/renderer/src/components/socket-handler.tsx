@@ -1,8 +1,10 @@
+import useSocketStore from "@renderer/lib/store/socket.store";
 import { supabase } from "@renderer/lib/supabase";
 import { useEffect, useState } from "react";
 import useWebSocket from "react-use-websocket";
 
 export default function SocketHandler() {
+  const socketStore = useSocketStore((state) => state);
   const [socketUrl, setSocketUrl] = useState<string | null>(null);
 
   useEffect(() => {
@@ -31,7 +33,7 @@ export default function SocketHandler() {
     };
   }, []);
 
-  useWebSocket(socketUrl, {
+  const { sendJsonMessage } = useWebSocket(socketUrl, {
     share: true,
     onOpen: () => {
       console.log({ message: "connection opened" });
@@ -43,6 +45,12 @@ export default function SocketHandler() {
       console.log({ message: "connection closed" });
     },
   });
+
+  useEffect(() => {
+    if (socketStore && sendJsonMessage) {
+      socketStore.setSendJsonMessage(sendJsonMessage);
+    }
+  }, [sendJsonMessage]);
 
   return null;
 }
