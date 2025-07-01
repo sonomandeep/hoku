@@ -49,6 +49,8 @@ app.get(
       } else {
         clients.set(data.user.id, [ws]);
       }
+
+      console.log(clients);
     },
     async onMessage(event, ws) {
       const message = JSON.parse(event.data as string);
@@ -73,6 +75,8 @@ app.get(
     onClose: (event, ws) => {
       const userClients = clients.get((ws as any).userId);
       userClients?.splice(userClients?.indexOf(ws), 1);
+
+      console.log(clients);
     },
   })),
 );
