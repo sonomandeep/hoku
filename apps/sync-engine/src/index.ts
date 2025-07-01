@@ -57,7 +57,6 @@ app.get(
       console.log(event, message);
 
       if (message.name === "new-entry") {
-        console.log("ENTRATO");
         const { entry, device, session } = message.data;
         const { data, error } = await createEntry({
           content: entry.content,

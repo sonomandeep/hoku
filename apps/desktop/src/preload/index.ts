@@ -1,6 +1,10 @@
 import { contextBridge, ipcRenderer, shell } from "electron";
 import { electronAPI } from "@electron-toolkit/preload";
 
+const env = {
+  SYNC_ENGINE_URL: import.meta.env.VITE_SYNC_ENGINE_URL,
+};
+
 // Custom APIs for renderer
 const api = {
   openExternal: (url: string) => shell.openExternal(url),
@@ -40,6 +44,7 @@ const clipboard = {
 if (process.contextIsolated) {
   try {
     contextBridge.exposeInMainWorld("electron", electronAPI);
+    contextBridge.exposeInMainWorld("env", env);
     contextBridge.exposeInMainWorld("api", api);
     contextBridge.exposeInMainWorld("clipboard", clipboard);
   } catch (error) {

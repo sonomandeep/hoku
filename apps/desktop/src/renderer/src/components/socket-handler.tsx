@@ -15,7 +15,7 @@ export default function SocketHandler() {
       const token = data?.session?.access_token;
 
       if (token) {
-        setSocketUrl(`ws://localhost:8080/ws?token=${token}`);
+        setSocketUrl(`${window.env.SYNC_ENGINE_URL}?token=${token}`);
       }
     };
 
@@ -24,7 +24,9 @@ export default function SocketHandler() {
     const { data: listener } = supabase.auth.onAuthStateChange(
       async (event, session) => {
         if (session?.access_token) {
-          setSocketUrl(`ws://localhost:8080/ws?token=${session.access_token}`);
+          setSocketUrl(
+            `${window.env.SYNC_ENGINE_URL}?token=${session.access_token}`,
+          );
         }
       },
     );
