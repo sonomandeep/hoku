@@ -2,7 +2,7 @@ import type { SendJsonMessage } from "react-use-websocket/dist/lib/types";
 import { create } from "zustand";
 
 type SocketState = {
-  sendJsonMessage: SendJsonMessage;
+  sendJsonMessage: SendJsonMessage | null;
   setSendJsonMessage: (sendJsonMessage: SendJsonMessage | null) => void;
 };
 

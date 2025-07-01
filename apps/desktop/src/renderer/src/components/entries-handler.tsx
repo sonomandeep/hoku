@@ -1,4 +1,3 @@
-import { createEntry } from "@renderer/lib/services/entries.service";
 import useClipboardStore from "@renderer/lib/store/clipboard.store";
 import useSocketStore from "@renderer/lib/store/socket.store";
 import useSystemStore from "@renderer/lib/store/system.store";
@@ -10,7 +9,6 @@ export default function EntriesHandler() {
   const deviceData = useSystemStore((state) => state.deviceData);
   const entries = useClipboardStore((state) => state.entries);
   const socketStore = useSocketStore((state) => state);
-  const saveEntry = useClipboardStore((state) => state.saveEntry);
 
   useEffect(() => {
     window.clipboard.onNewClipboardEntry(async (entry) => {
@@ -28,18 +26,18 @@ export default function EntriesHandler() {
 
       const { data } = await supabase.auth.getSession();
 
-      socketStore.sendJsonMessage(
-        JSON.stringify({
+      if (socketStore.sendJsonMessage) {
+        socketStore.sendJsonMessage({
           name: "new-entry",
           data: {
             device: deviceData,
             entry,
             session: data.session,
           },
-        }),
-      );
+        });
+      }
     });
-  }, []);
+  }, [deviceData, entries, socketStore]);
 
   return null;
 }

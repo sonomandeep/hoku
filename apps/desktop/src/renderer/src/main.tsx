@@ -7,10 +7,12 @@ import { HashRouter, Route, Routes } from "react-router";
 import { Entries, PreFlight, SignIn } from "./pages";
 import AuthContextProvider from "./lib/contexts/auth.context";
 import SocketHandler from "./components/socket-handler";
+import EntriesHandler from "./components/entries-handler";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <SocketHandler />
+    <EntriesHandler />
 
     <HashRouter>
       <AuthContextProvider>

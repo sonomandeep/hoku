@@ -54,8 +54,10 @@ app.get(
     },
     async onMessage(event, ws) {
       const message = JSON.parse(event.data as string);
+      console.log(event, message);
 
       if (message.name === "new-entry") {
+        console.log("ENTRATO");
         const { entry, device, session } = message.data;
         const { data, error } = await createEntry({
           content: entry.content,
@@ -69,7 +71,7 @@ app.get(
         }
 
         // Broadcast the message to all other clients.
-        ws.send(JSON.stringify(data));
+        ws.send(JSON.stringify(data?.at(0)));
       }
     },
     onClose: (event, ws) => {

@@ -1,5 +1,4 @@
 import Content from "@renderer/components/content";
-import EntriesHandler from "@renderer/components/entries-handler";
 import Footer from "@renderer/components/footer";
 import Header from "@renderer/components/header";
 import { Main } from "@renderer/components/layout";
@@ -22,8 +21,6 @@ export default function Entries() {
       <Header />
       <Content />
       <Footer />
-
-      <EntriesHandler />
     </Main>
   );
 }
