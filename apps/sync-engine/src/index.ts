@@ -30,31 +30,25 @@ app.get(
   "/ws",
   upgradeWebSocket((c) => ({
     async onOpen(event, ws) {
-      console.log("Connection opened");
-
       const token = c.req.query("token");
       if (!token) {
         ws.close(1008, "Token not provided");
         return;
       }
 
-      // TODO: validate token & save socket in clients map
       const { data, error } = await supabase.auth.getUser(token);
       if (error || data === null || data.user === null) {
         return ws.close(500, JSON.stringify(error));
       }
 
       const userClients = clients.get(data.user.id);
+      (ws as any).userId = data.user.id;
 
       if (userClients) {
         userClients.push(ws);
       } else {
         clients.set(data.user.id, [ws]);
       }
-
-      console.log({
-        clients,
-      });
     },
     async onMessage(event, ws) {
       const message = JSON.parse(event.data as string);
@@ -76,8 +70,9 @@ app.get(
         ws.send(JSON.stringify(data));
       }
     },
-    onClose: () => {
-      console.log("Connection closed");
+    onClose: (event, ws) => {
+      const userClients = clients.get((ws as any).userId);
+      userClients?.splice(userClients?.indexOf(ws), 1);
     },
   })),
 );
