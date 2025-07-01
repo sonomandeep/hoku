@@ -69,8 +69,17 @@ app.get(
           return;
         }
 
+        const userClients = clients.get((ws as any).userId);
+
+        if (!userClients) {
+          return;
+        }
+
+        userClients.forEach((socket) => {
+          socket.send(JSON.stringify(data?.at(0)));
+        });
+
         // Broadcast the message to all other clients.
-        ws.send(JSON.stringify(data?.at(0)));
       }
     },
     onClose: (event, ws) => {
