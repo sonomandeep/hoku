@@ -3,6 +3,9 @@ import { ElectronAPI } from "@electron-toolkit/preload";
 declare global {
   interface Window {
     electron: ElectronAPI;
+    env: {
+      SYNC_ENGINE_URL: string;
+    };
     api: {
       openExternal: (url: string) => void;
       onSignIn: (

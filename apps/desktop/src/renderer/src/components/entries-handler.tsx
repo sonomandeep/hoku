@@ -1,13 +1,14 @@
-import { createEntry } from "@renderer/lib/services/entries.service";
 import useClipboardStore from "@renderer/lib/store/clipboard.store";
+import useSocketStore from "@renderer/lib/store/socket.store";
 import useSystemStore from "@renderer/lib/store/system.store";
+import { supabase } from "@renderer/lib/supabase";
 
 import { useEffect } from "react";
 
 export default function EntriesHandler() {
   const deviceData = useSystemStore((state) => state.deviceData);
   const entries = useClipboardStore((state) => state.entries);
-  const saveEntry = useClipboardStore((state) => state.saveEntry);
+  const socketStore = useSocketStore((state) => state);
 
   useEffect(() => {
     window.clipboard.onNewClipboardEntry(async (entry) => {
@@ -23,19 +24,20 @@ export default function EntriesHandler() {
         throw new Error("deviceData cannot be undefined");
       }
 
-      const { data, error } = await createEntry({
-        content: entry.content,
-        deviceId: deviceData.id,
-      });
+      const { data } = await supabase.auth.getSession();
 
-      if (error || !data || !data.at(0)) {
-        console.error(error);
-        throw new Error(error?.message || "Error saving entry");
+      if (socketStore.sendJsonMessage) {
+        socketStore.sendJsonMessage({
+          name: "new-entry",
+          data: {
+            device: deviceData,
+            entry,
+            session: data.session,
+          },
+        });
       }
-
-      saveEntry(data.at(0)!);
     });
-  }, []);
+  }, [deviceData, entries, socketStore]);
 
   return null;
 }
