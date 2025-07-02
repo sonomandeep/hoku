@@ -27,6 +27,35 @@ if (process.defaultApp) {
   app.setAsDefaultProtocolClient("hoku-clipboard");
 }
 
+function handleDeepLink(url: string) {
+  const rawHash = new URL(url).hash; // es. "#access_token=..."
+  const params = new URLSearchParams(rawHash.slice(1)); // rimuove il #
+
+  const access_token = params.get("access_token");
+  const refresh_token = params.get("refresh_token");
+
+  if (access_token && refresh_token) {
+    mainWindow?.webContents.send("auth:session", {
+      access_token,
+      refresh_token,
+    });
+  }
+}
+
+app.on("open-url", (_event, url) => {
+  handleDeepLink(url);
+});
+
+const gotTheLock = app.requestSingleInstanceLock();
+
+if (!gotTheLock) {
+  app.quit();
+} else {
+  app.on("second-instance", (event, commands, workingDir) => {
+    handleDeepLink(commands.pop() as string);
+  });
+}
+
 let lastContent = clipboard.readText();
 
 setInterval(() => {
@@ -135,21 +164,6 @@ app.whenReady().then(() => {
     // dock icon is clicked and there are no other windows open.
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
   });
-});
-
-app.on("open-url", (_event, url) => {
-  const rawHash = new URL(url).hash; // es. "#access_token=..."
-  const params = new URLSearchParams(rawHash.slice(1)); // rimuove il #
-
-  const access_token = params.get("access_token");
-  const refresh_token = params.get("refresh_token");
-
-  if (access_token && refresh_token) {
-    mainWindow?.webContents.send("auth:session", {
-      access_token,
-      refresh_token,
-    });
-  }
 });
 
 // Quit when all windows are closed, except on macOS. There, it's common
