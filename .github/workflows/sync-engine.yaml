@@ -50,4 +50,5 @@ jobs:
 
       - name: Push Docker image
         run: |
-          docker push $REGISTRY/$IMAGE_NAME:latest
+          IMAGE_TAG=ghcr.io/${{ github.repository }}/sync-engine:${{ github.sha }}
+          docker push $IMAGE_TAG
