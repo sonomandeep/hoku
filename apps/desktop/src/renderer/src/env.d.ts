@@ -2,7 +2,6 @@
 
 interface ImportMetaEnv {
   readonly VITE_SYNC_ENGINE_URL: string;
-  // more env variables...
 }
 
 interface ImportMeta {

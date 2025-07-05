@@ -51,7 +51,7 @@ const gotTheLock = app.requestSingleInstanceLock();
 if (!gotTheLock) {
   app.quit();
 } else {
-  app.on("second-instance", (event, commands, workingDir) => {
+  app.on("second-instance", (_event, commands) => {
     handleDeepLink(commands.pop() as string);
   });
 }
