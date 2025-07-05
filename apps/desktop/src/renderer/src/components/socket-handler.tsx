@@ -14,6 +14,10 @@ export default function SocketHandler() {
       const { data, error } = await supabase.auth.getSession();
       const token = data?.session?.access_token;
 
+      if (error) {
+        console.error(error);
+      }
+
       if (token) {
         setSocketUrl(`${window.env.SYNC_ENGINE_URL}?token=${token}`);
       }
@@ -22,7 +26,7 @@ export default function SocketHandler() {
     getTokenAndConnect();
 
     const { data: listener } = supabase.auth.onAuthStateChange(
-      async (event, session) => {
+      async (_event, session) => {
         if (session?.access_token) {
           setSocketUrl(
             `${window.env.SYNC_ENGINE_URL}?token=${session.access_token}`,

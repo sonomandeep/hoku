@@ -2,6 +2,7 @@ import { contextBridge, ipcRenderer, shell } from "electron";
 import { electronAPI } from "@electron-toolkit/preload";
 
 const env = {
+  // @ts-ignore fix this
   SYNC_ENGINE_URL: import.meta.env.VITE_SYNC_ENGINE_URL,
 };
 

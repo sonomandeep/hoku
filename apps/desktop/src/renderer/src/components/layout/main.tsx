@@ -1,4 +1,4 @@
-import { cn } from "@hoku/ui";
+import { cn } from "@renderer/lib/utils";
 
 type Props = {} & React.DialogHTMLAttributes<HTMLDivElement>;
 
